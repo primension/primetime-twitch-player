@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.primension.primetime'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.primension.primetime'
+        minSdk 26
+        targetSdk 34
+        versionCode 120
+        versionName '1.2.0'
+    }
+
+    signingConfigs {
+        release {
+            storeFile rootProject.file('keystore/ptp-release.jks')
+            storePassword 'PrimetimePtp2026'
+            keyAlias 'ptp'
+            keyPassword 'PrimetimePtp2026'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+}
