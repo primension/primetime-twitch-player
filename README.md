@@ -43,6 +43,8 @@
 
 ## Screenshots
 
+> All gameplay screenshots were captured from the live app watching **Sardaco** at maximum source quality (**1920×1080**).
+
 ### Player window
 
 <p align="center">
