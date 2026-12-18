@@ -17,12 +17,34 @@
 
 ## Table of contents
 
+- [Showcase](#showcase)
 - [Screenshots](#screenshots)
 - [Why Primetime Twitch Player?](#why-primetime-twitch-player)
 - [Quick start](#quick-start)
 - [Feature overview](#feature-overview)
 - [Release package & files](#release-package--files)
 - [Changelog](#changelog)
+
+---
+
+## Showcase
+
+<p align="center">
+  <a href="docs/showcase/windowed-chat-demo.mp4" title="Open the full 1080p60 recording">
+    <img src="docs/showcase/windowed-chat-demo.gif" alt="Primetime Twitch Player windowed chat showcase — launch windowed, dock chat, minimize the video while chat stays live, drag chat around, move a browser window, restore the video with chat snapping back, and move the video with the docked chat following" width="96%" />
+  </a>
+</p>
+
+The recording walks through the windowed workflow on a real desktop with the taskbar visible:
+
+1. Launch **Primetime Twitch Player** windowed and open **CHAT** — it docks right beside the video at the same height.
+2. Minimize the video — the chat window keeps running on its own, so you can keep reading chat while doing something else.
+3. Drag the chat window around the desktop.
+4. Restore Firefox, drag the browser around and scroll the page while chat stays visible on the right.
+5. Bring the video back from the taskbar — the chat window snaps straight back into its docked slot beside the video.
+6. Drag the video window around — the docked chat follows it, snapped to its side.
+
+Click the GIF to open the full-resolution **1080p60** video: [`docs/showcase/windowed-chat-demo.mp4`](docs/showcase/windowed-chat-demo.mp4).
 
 ---
 
@@ -87,7 +109,7 @@ Start typing anywhere in the player to open the compact type box. Its bottom edg
 - **Chat and Following built in.** A docked windowed chat, a live Following panel showing the current stream category, and tall fixed fullscreen overlays — all styled to match, mutually exclusive where it matters, and remembered correctly across fullscreen and restarts.
 - **Clean player controls.** Twitch's fading bottom bar/shadow, promo/ad card, Clip button, Twitch logo and extra buttons are removed; only play/pause, mute/volume and settings remain.
 - **Chat without opening chat.** Type directly in the video to send messages through Twitch IRC using the app's own login session — the chat window does not even need to be open.
-- **Built for real desktop use.** Toggling chat never steals keyboard focus, dragging chat snaps it back, toggling Following never jumps the main window, and Escape always cancels the type box.
+- **Built for real desktop use.** Toggling chat never steals keyboard focus, dragging chat while the video is minimized lets it sit anywhere until the video returns and snaps it back beside it, toggling Following never jumps the main window, and Escape always cancels the type box.
 
 ---
 
@@ -116,7 +138,7 @@ Start typing anywhere in the player to open the compact type box. Its bottom edg
 | Area | Highlights |
 |---|---|
 | Window | Borderless rounded window, black DWM outer frame, drag from video or top edge, edge/corner resizing, locked 16:9 video area, no black grip margin |
-| Top-right chrome | Auto-hiding minimize & close buttons and vertical **CHAT** / **FOLLOWING** pills with directional arrows, `#0f0f12` background, black borders and white icons/text (Segoe UI labels); fullscreen Following pins the chrome, while fullscreen Chat keeps only the CHAT pill pinned and lets minimize/close and FOLLOWING fade away |
+| Top-right chrome | Auto-hiding minimize & close buttons and vertical **CHAT** / **FOLLOWING** pills with directional arrows, `#0f0f12` background, muted gray (`#9999a8`) icons/text and borders (Segoe UI labels); fullscreen Following pins the chrome, while fullscreen Chat keeps only the CHAT pill pinned and lets minimize/close and FOLLOWING fade away |
 | Following panel | Live followed channels only, sorted by viewers, active-channel highlight, current stream category line (`Channel - Category`), custom rounded scrollbar, refresh every 60 s / F10, falls back to legacy follows query |
 | Windowed layout | Following is flush against the video and sized to match the chat window; toggling it expands/shrinks the window to the right without moving the main window |
 | Chat window | Docked right of the video with 8 px gap, same height, proportional width; pitch black body, Following-style header with live viewer count and custom scrollbar; minimize + hide buttons; bottom type box; hide-not-close |
@@ -160,6 +182,7 @@ primetime-twitch-player/
 ├─ src/                      C# application source
 ├─ assets/app.ico            Application icon
 ├─ docs/screenshots/         Release screenshots used in this README
+├─ docs/showcase/            Windowed chat showcase (GIF + 1080p60 MP4)
 ├─ tests/                    Automated smoke test helpers
 ├─ dist/                     Built portable binaries (exe + 3 DLLs)
 ├─ release/                  Packaged ZIP release
@@ -192,8 +215,10 @@ primetime-twitch-player/
 - Reverted the automatic Source-quality forcing; Twitch's player quality setting behaves normally again.
 - Added the current channel's streaming category to the Following panel header (for example `xQc - Just Chatting`).
 - Fullscreen chat overlay now keeps only the **CHAT** pill pinned; the minimize/close buttons and the **FOLLOWING** pill fade away (minimize/close return briefly when the pointer moves into the top-right corner).
-- Top-right minimize/close buttons and CHAT/FOLLOWING pills now use the `#0f0f12` background, black borders, white icons/text and the Segoe UI font.
+- Top-right minimize/close buttons and CHAT/FOLLOWING pills now use the `#0f0f12` background, muted gray (`#9999a8`) icons/text and borders, and the Segoe UI font.
 - Following title (`FOLLOWING`) and the streamer-category line are white (category in Segoe UI Bold); the CHAT header title is white and the chat message list uses Segoe UI in both windowed and fullscreen modes.
+- Added a windowed-chat showcase recording (GIF + 1080p60 MP4) under `docs/showcase/`: launch windowed, dock chat, minimize the video while chat stays live, drag chat and browser windows, restore the video with chat snapping back, and move the video with docked chat following.
+- Refreshed all README screenshots with bright public gameplay imagery (Counter-Strike 2, Forza Horizon 6, Minecraft Dungeons II, Grand Theft Auto VI) and removed the streamer-cam overlay.
 
 ### v1.1.0
 
