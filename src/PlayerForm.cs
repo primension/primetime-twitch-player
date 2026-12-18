@@ -500,16 +500,18 @@ namespace TwitchBorderless
             Rectangle inner = DisplayRectangle;
             int dpi = GetCurrentDpi();
             int width = (int)Math.Round(360.0 * dpi / 96.0);
-            int height = (int)Math.Round(640.0 * dpi / 96.0);
             int rightMargin = (int)Math.Round(48.0 * dpi / 96.0);
             int topMargin = (int)Math.Round(42.0 * dpi / 96.0);
+            int bottomMargin = (int)Math.Round(42.0 * dpi / 96.0);
             int edge = (int)Math.Round(10.0 * dpi / 96.0);
             if (inner.Width <= 0 || inner.Height <= 0)
             {
                 return Rectangle.Empty;
             }
+            // Fullscreen chat/Following overlays stretch down to the bottom margin (the white
+            // guide line) instead of using a fixed height, so both panels share the tall layout.
             width = Math.Max(220, Math.Min(width, inner.Width - rightMargin - edge));
-            height = Math.Max(220, Math.Min(height, inner.Height - topMargin - edge));
+            int height = Math.Max(220, inner.Height - topMargin - bottomMargin);
             int x = inner.Right - rightMargin - width;
             int y = inner.Top + topMargin;
             return new Rectangle(x, y, width, height);

@@ -171,12 +171,20 @@ namespace TwitchBorderless
         {
             int width = S(560f);
             int height = S(46f);
+            Rectangle screenBounds = Screen.FromRectangle(anchorBounds).Bounds;
             Rectangle workArea = Screen.FromRectangle(anchorBounds).WorkingArea;
-            width = Math.Min(width, Math.Max(240, workArea.Width - S(20f)));
+            // When the player fills the screen (fullscreen), allow the type box to align with
+            // the overlay panels near the physical screen bottom instead of being clamped above
+            // the taskbar's working area.
+            bool fullscreenAnchor = anchorBounds.Height >= screenBounds.Height - 2;
+            Rectangle clampArea = fullscreenAnchor ? screenBounds : workArea;
+            width = Math.Min(width, Math.Max(240, clampArea.Width - S(20f)));
             int x = anchorBounds.Left + (anchorBounds.Width - width) / 2;
-            int y = anchorBounds.Bottom - height - S(92f);
-            x = Math.Max(workArea.Left + S(8f), Math.Min(x, workArea.Right - width - S(8f)));
-            y = Math.Max(workArea.Top + S(8f), Math.Min(y, workArea.Bottom - height - S(8f)));
+            // Align the compact type box bottom with the fullscreen overlay panels' bottom
+            // margin (42 logical px) so it lines up with the chat/Following panel bottom.
+            int y = anchorBounds.Bottom - height - S(42f);
+            x = Math.Max(clampArea.Left + S(8f), Math.Min(x, clampArea.Right - width - S(8f)));
+            y = Math.Max(clampArea.Top + S(8f), Math.Min(y, clampArea.Bottom - height - S(8f)));
             Bounds = new Rectangle(x, y, width, height);
             LayoutInput();
         }
