@@ -66,6 +66,7 @@ public class MainActivity extends Activity implements ChatClient.Listener {
     private static final String PLAYER_URL_PREFIX = "https://player.twitch.tv/?channel=";
     private static final String PLAYER_URL_SUFFIX = "&enableExtensions=false&muted=false&parent=twitch.tv&player=popout&quality=auto&volume=1";
     private static final String LOGIN_URL = "https://www.twitch.tv/login";
+    private static final int MIN_DESKTOP_CHROME_MAJOR = 159;
     private static final int COLOR_TEXT = 0xFFF2F2F5;
     private static final int COLOR_MUTED = 0xFF9999A8;
     private static final int COLOR_RED = 0xFFFF4D6D;
@@ -118,6 +119,10 @@ public class MainActivity extends Activity implements ChatClient.Listener {
     private boolean loginMode = false;
     private boolean loginFinishScheduled = false;
     private Runnable pendingLoginFinish;
+    private Runnable loginPollTask;
+    private String preLoginAuthToken;
+    private String defaultUserAgent = "";
+    private String desktopUserAgent = "";
     private boolean loggedIn = false;
     private boolean chatConnected = false;
     private boolean chatAutoScroll = true;
@@ -470,7 +475,9 @@ public class MainActivity extends Activity implements ChatClient.Listener {
         s.setBuiltInZoomControls(false);
         s.setDisplayZoomControls(false);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        s.setUserAgentString("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0");
+        defaultUserAgent = s.getUserAgentString();
+        desktopUserAgent = buildDesktopUserAgent(defaultUserAgent);
+        s.setUserAgentString(desktopUserAgent);
 
         CookieManager cookies = CookieManager.getInstance();
         cookies.setAcceptCookie(true);
@@ -532,12 +539,27 @@ public class MainActivity extends Activity implements ChatClient.Listener {
         });
     }
 
+    private static String buildDesktopUserAgent(String defaultUa) {
+        int major = MIN_DESKTOP_CHROME_MAJOR;
+        if (defaultUa != null) {
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("Chrome/(\\d+)").matcher(defaultUa);
+            if (m.find()) {
+                try {
+                    major = Math.max(major, Integer.parseInt(m.group(1)));
+                } catch (NumberFormatException ignored) {
+                }
+            }
+        }
+        return "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/" + major + ".0.0.0 Safari/537.36";
+    }
+
     private String buildPlayerUrl(String channel) {
         return PLAYER_URL_PREFIX + channel + PLAYER_URL_SUFFIX;
     }
 
     private void loadPlayerUrl() {
         errorOverlay.setVisibility(View.GONE);
+        webView.getSettings().setUserAgentString(desktopUserAgent);
         webView.loadUrl(buildPlayerUrl(currentChannel));
     }
 
@@ -655,6 +677,9 @@ public class MainActivity extends Activity implements ChatClient.Listener {
         followingCategory.setText(ch + " - ...");
         chatLive.setText("LIVE");
         chatLive.setTextColor(COLOR_RED);
+        cancelPendingLoginFinish();
+        cancelLoginPolling();
+        preLoginAuthToken = null;
         loginMode = false;
         errorOverlay.setVisibility(View.GONE);
         closePanels();
@@ -1077,17 +1102,49 @@ public class MainActivity extends Activity implements ChatClient.Listener {
         loginFinishScheduled = false;
     }
 
+    private void cancelLoginPolling() {
+        if (loginPollTask != null) {
+            mainHandler.removeCallbacks(loginPollTask);
+            loginPollTask = null;
+        }
+    }
+
+    private void startLoginPolling() {
+        cancelLoginPolling();
+        loginPollTask = new Runnable() {
+            @Override
+            public void run() {
+                if (!loginMode) {
+                    return;
+                }
+                FollowsClient.Auth current = readAuth();
+                if (current.isLoggedIn() && (preLoginAuthToken == null || !preLoginAuthToken.equals(current.token))) {
+                    finishLogin();
+                    return;
+                }
+                mainHandler.postDelayed(this, 1500L);
+            }
+        };
+        mainHandler.postDelayed(loginPollTask, 1500L);
+    }
+
     private void startLogin() {
         if (loginMode) {
             return;
         }
         closePanels();
         cancelPendingLoginFinish();
+        cancelLoginPolling();
         loginMode = true;
+        preLoginAuthToken = readAuth().token;
         errorOverlay.setVisibility(View.GONE);
         loginBar.setVisibility(View.VISIBLE);
         pillBar.setVisibility(View.GONE);
+        // Twitch's login page checks the browser version; keep the desktop Chrome UA current
+        // (derived from the installed WebView engine, with a current-Chrome floor).
+        webView.getSettings().setUserAgentString(desktopUserAgent);
         webView.loadUrl(LOGIN_URL);
+        startLoginPolling();
     }
 
     private void handleLoginPageFinished(String url) {
@@ -1120,6 +1177,8 @@ public class MainActivity extends Activity implements ChatClient.Listener {
             return;
         }
         cancelPendingLoginFinish();
+        cancelLoginPolling();
+        preLoginAuthToken = null;
         loginMode = false;
         loginBar.setVisibility(View.GONE);
         pillBar.setVisibility(View.VISIBLE);

@@ -19,8 +19,10 @@ Following side panel, no window snapping/minimize/close chrome).
 - **Compact chat type box** — pitch-black rounded input at the bottom of the video area aligned
   with the chat/Following panel bottom; sends messages over Twitch IRC when logged in. The hint
   changes to "Log in to send messages" for anonymous sessions.
-- **Twitch login** — "Log in with Twitch" opens the Twitch login page in the same WebView (cookies
-  persist); "Back to player" returns to the stream and refreshes Following/chat auth.
+- **Twitch login** — "Log in with Twitch" opens Twitch's login page in the same WebView with a
+  current desktop Chrome user agent (derived from the installed WebView major version, minimum
+  Chrome 159), avoiding the "browser not supported" warning caused by outdated WebView user agents.
+  Cookies persist; "Back to player" returns to the stream and refreshes Following/chat auth.
 - **Channel picker** — "Watch channel..." in the Following panel switches channel and remembers it.
 - **Player cleanup** — injected CSS/JS hides Twitch hover chrome, promo/ad cards, extensions, Clip,
   fullscreen and extra buttons, leaving only play/pause, mute/volume and settings.
@@ -38,7 +40,7 @@ cd android
 ```
 
 The signed APK is written to `app/build/outputs/apk/release/app-release.apk`. A prebuilt copy is
-also available at `release/PrimetimeTwitchPlayer-Android-v1.2.0.apk`.
+also available at `release/PrimetimeTwitchPlayer-Android-v1.2.1.apk`.
 
 The release build is signed with `keystore/ptp-release.jks` (alias `ptp`). Keep this keystore if
 you want to publish updates that can be installed over the existing app.
@@ -63,7 +65,9 @@ Tested on an Android 14 (API 34) x86_64 emulator:
 - anonymous Twitch IRC chat reading in the CHAT overlay,
 - compact type box above the soft keyboard (IME insets) aligned with the CHAT panel bottom,
 - logged-out Following panel with live category line and **Watch channel...** switching,
-- login page opening inside the WebView and **Back to player** restoring the player.
+- login page opening inside the WebView with the current Chrome user agent; a placeholder
+  username reaches Twitch's normal "This username does not exist" response instead of the
+  "browser not supported" block, and **Back to player** restores the player.
 
-Logged-in Following list loading and sending chat messages require a real Twitch login session
-inside the app WebView; those two flows were not exercised with live credentials on the emulator.
+Logged-in Following list loading, sending chat messages and a real Twitch password login require a
+real account session; those flows were not exercised with live credentials on the emulator.
