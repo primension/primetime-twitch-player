@@ -35,70 +35,49 @@
   </a>
 </p>
 
-The recording walks through the windowed workflow on a real desktop with the taskbar visible:
-
-1. Launch **Primetime Twitch Player** windowed and open **CHAT** — it docks right beside the video at the same height.
-2. Minimize the video — the chat window keeps running on its own, so you can keep reading chat while doing something else.
-3. Drag the chat window around the desktop.
-4. Restore Firefox, drag the browser around and scroll the page while chat stays visible on the right.
-5. Bring the video back from the taskbar — the chat window snaps straight back into its docked slot beside the video.
-6. Drag the video window around — the docked chat follows it, snapped to its side.
-
 Click the GIF to open the full-resolution **1080p60** video: [`docs/showcase/windowed-chat-demo.mp4`](docs/showcase/windowed-chat-demo.mp4).
 
 ---
 
 ## Screenshots
 
-> UI captured from Primetime Twitch Player. Chat and Following UI use the channels **summit1g**, **Quin69**, **Mendo** and **cdewx** (chat text is from those channels). Gameplay imagery uses publicly available screenshots from **Fall Guys**, **Slime Rancher 2**, **Sea of Thieves**, **Rocket League**, **It Takes Two** and **Forza Horizon 6** for illustration only; all game titles, trademarks and imagery belong to their respective owners. The streamer-cam avatar, LIVE badges and follower alerts are illustrative graphics, not real people.
-
-### Player window — summit1g
+### Player window
 
 <p align="center">
   <img src="docs/screenshots/main-window.png" alt="Main player window with summit1g streamer overlay and bright Fall Guys gameplay" width="92%" />
 </p>
 
-**summit1g** in the frameless 16:9 player with the top-right **minimize / close** buttons, the **CHAT / FOLLOWING** pills, an illustrative streamer-cam overlay and the cleaned bottom controls (play/pause, mute/volume and settings only). Gameplay shown: *Fall Guys*.
-
-### Docked chat window — Quin69
+### Docked chat window
 
 <p align="center">
   <img src="docs/screenshots/chat-docked.png" alt="Docked chat window next to bright Slime Rancher 2 gameplay" width="96%" />
 </p>
 
-**Quin69** in windowed mode (chat text from Quin69's chat) with chat docked to the right of the video at the same height, a small 8 px (logical) gap, a pitch black body, the Following-style header with live viewer count, a bottom type box and the same thin rounded scrollbar as the Following panel. Gameplay shown: *Slime Rancher 2*.
 
-### Following panel (windowed) — Mendo
+### Following panel (windowed)
 
 <p align="center">
   <img src="docs/screenshots/following-windowed.png" alt="Windowed Following panel next to bright Sea of Thieves gameplay" width="96%" />
 </p>
 
-**Mendo** with the Following panel sitting flush against the video (no gap, no black strip) and matching the chat window's height-dependent width. The list shows live followed channels — including **summit1g**, **Quin69**, **cdewx** and **Mendo** — with the header category line reading `Mendo - Delta Force`. Toggling Following expands or shrinks the main window to the right without moving the video or the window position. Gameplay shown: *Sea of Thieves*.
-
-### Fullscreen chat overlay — cdewx
+### Fullscreen chat overlay
 
 <p align="center">
   <img src="docs/screenshots/fullscreen-chat.png" alt="Fullscreen chat overlay over bright Rocket League gameplay" width="96%" />
 </p>
 
-**cdewx** in fullscreen (chat text from cdewx's chat) with the pinned **CHAT** pill open. Fullscreen overlay panels run from the 42 px top margin to the 42 px bottom margin; the chat overlay uses a `#0f0f12` header bar, pitch black `#000000` body, no outer frame, live viewer count and a Following-style scrollbar. Gameplay shown: *Rocket League*.
-
-### Fullscreen Following overlay — summit1g
+### Fullscreen Following overlay
 
 <p align="center">
   <img src="docs/screenshots/fullscreen-following.png" alt="Fullscreen Following overlay over bright It Takes Two gameplay" width="96%" />
 </p>
 
-The fixed Following overlay on **summit1g**'s fullscreen view — live followed channels including **Quin69**, **cdewx** and **Mendo**, viewer counts, active-channel highlight, category line (`summit1g - World of Warcraft`), the same tall layout and the same custom scrollbar. Gameplay shown: *It Takes Two*.
-
-### Compact chat type box — cdewx
+### Compact chat type box
 
 <p align="center">
   <img src="docs/screenshots/compact-input.png" alt="Compact chat type box over bright Forza Horizon 6 gameplay" width="96%" />
 </p>
 
-Start typing anywhere in **cdewx**'s fullscreen player to open the compact type box. Its bottom edge lines up with the bottom of the fullscreen chat/Following overlays. **Enter** sends the message through Twitch IRC; **Esc** cancels and closes the box, even after clicking outside it. Gameplay shown: *Forza Horizon 6*.
 
 ---
 
@@ -209,23 +188,6 @@ primetime-twitch-player/
 ---
 
 ## Changelog
-
-### Unreleased
-
-- Reverted the automatic Source-quality forcing; Twitch's player quality setting behaves normally again.
-- Added the current channel's streaming category to the Following panel header (for example `xQc - Just Chatting`).
-- Fullscreen chat overlay now keeps only the **CHAT** pill pinned; the minimize/close buttons and the **FOLLOWING** pill fade away (minimize/close return briefly when the pointer moves into the top-right corner).
-- Top-right minimize/close buttons and CHAT/FOLLOWING pills now use the `#0f0f12` background, muted gray (`#9999a8`) icons/text and borders, and the Segoe UI font.
-- Following title (`FOLLOWING`) and the streamer-category line are white (category in Segoe UI Bold); the CHAT header title is white and the chat message list uses Segoe UI in both windowed and fullscreen modes.
-- Added a windowed-chat showcase recording (GIF + 1080p60 MP4) under `docs/showcase/`: launch windowed, dock chat, minimize the video while chat stays live, drag chat and browser windows, restore the video with chat snapping back, and move the video with docked chat following.
-- Refreshed all README screenshots with bright gameplay scenes (*Fall Guys*, *Slime Rancher 2*, *Sea of Thieves*, *Rocket League*, *It Takes Two*, *Forza Horizon 6*) plus illustrative streamer-cam, LIVE badge and follower-alert overlays; the UI uses the channels **summit1g**, **Quin69**, **Mendo** and **cdewx**.
-
-### v1.1.0
-
-- **Taller fullscreen overlays:** CHAT and FOLLOWING overlay panels now stretch from a 42 px top margin to a 42 px bottom margin (450×976 on 1920×1080 @125%) instead of the previous fixed 640 px height.
-- **Aligned compact type box:** moved down to a 42 px bottom margin so its bottom edge lines up with the chat/Following overlay bottom; fullscreen positioning now clamps to full screen bounds instead of the taskbar working area.
-- **Cleaner Twitch player:** removed the bottom control-bar gradient/shadow, the bottom-left promo/ad card (`ax-overlay` / Music Kit card), Clip button, Twitch logo, fullscreen and extra control buttons; only play/pause, mute/volume and the settings gear remain.
-- **Refreshed screenshots & README:** all gameplay screenshots replaced with bright open-source game scenes (0 A.D., SuperTuxKart) plus an illustrative streamer-cam overlay; README trimmed and updated for v1.1.0.
 
 ### v1.0.0
 
