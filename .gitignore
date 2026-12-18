@@ -1,0 +1,13 @@
+# Local build cache and NuGet package cache
+.build/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.user
+.vs/
+bin/
+obj/
+
+# Local release staging
+release/stage/
