@@ -50,55 +50,55 @@ Click the GIF to open the full-resolution **1080p60** video: [`docs/showcase/win
 
 ## Screenshots
 
-> UI captured from Primetime Twitch Player. Gameplay imagery uses publicly available screenshots from **Counter-Strike 2**, **Forza Horizon 6**, **Minecraft Dungeons II** and **Grand Theft Auto VI** for illustration only; all game titles, trademarks and imagery belong to their respective owners. No live streamers or streamer-cam overlays are shown.
+> Screenshots captured live from Primetime Twitch Player using the channels **summit1g**, **Quin69**, **Mendo** and **cdewx**. Stream video, chat messages, game titles, trademarks and imagery belong to their respective creators and owners; live content changes over time.
 
-### Player window
-
-<p align="center">
-  <img src="docs/screenshots/main-window.png" alt="Main player window" width="92%" />
-</p>
-
-The frameless 16:9 player with the auto-hiding top-right **minimize / close** buttons, the **CHAT / FOLLOWING** pills, and the cleaned bottom controls (play/pause, mute/volume and settings only).
-
-### Docked chat window
+### Player window — summit1g
 
 <p align="center">
-  <img src="docs/screenshots/chat-docked.png" alt="Docked chat window next to the video" width="96%" />
+  <img src="docs/screenshots/main-window.png" alt="Main player window showing summit1g live" width="92%" />
 </p>
 
-In windowed mode the chat docks to the right of the video with the same height, a small 8 px (logical) gap, a pitch black body, the Following-style header with live viewer count, a bottom type box and the same thin rounded scrollbar as the Following panel.
+**summit1g** live in the frameless 16:9 player with the top-right **minimize / close** buttons, the **CHAT / FOLLOWING** pills, and the cleaned bottom controls (play/pause, mute/volume and settings only).
 
-### Following panel (windowed)
+### Docked chat window — Quin69
 
 <p align="center">
-  <img src="docs/screenshots/following-windowed.png" alt="Windowed Following panel" width="96%" />
+  <img src="docs/screenshots/chat-docked.png" alt="Docked chat window next to Quin69's stream" width="96%" />
 </p>
 
-The Following panel sits flush against the video (no gap, no black strip) and matches the chat window's height-dependent width. Toggling it expands or shrinks the main window to the right without moving the video or the window position.
+**Quin69** live in windowed mode with chat docked to the right of the video at the same height, a small 8 px (logical) gap, a pitch black body, the Following-style header with live viewer count, a bottom type box and the same thin rounded scrollbar as the Following panel.
 
-### Fullscreen chat overlay
+### Following panel (windowed) — Mendo
 
 <p align="center">
-  <img src="docs/screenshots/fullscreen-chat.png" alt="Fullscreen chat overlay" width="96%" />
+  <img src="docs/screenshots/following-windowed.png" alt="Windowed Following panel next to Mendo's stream" width="96%" />
 </p>
 
-In fullscreen the pinned **CHAT / FOLLOWING** pills open tall fixed overlay panels running from the 42 px top margin to the 42 px bottom margin. The chat overlay uses a `#0f0f12` header bar, pitch black `#000000` body, no outer frame, live viewer count and a Following-style scrollbar.
+**Mendo** live with the Following panel sitting flush against the video (no gap, no black strip) and matching the chat window's height-dependent width. The list shows live followed channels — including **summit1g**, **Quin69**, **cdewx** and **Mendo** — with the header category line reading `Mendo - Delta Force`. Toggling Following expands or shrinks the main window to the right without moving the video or the window position.
 
-### Fullscreen Following overlay
+### Fullscreen chat overlay — cdewx
 
 <p align="center">
-  <img src="docs/screenshots/fullscreen-following.png" alt="Fullscreen Following overlay" width="96%" />
+  <img src="docs/screenshots/fullscreen-chat.png" alt="Fullscreen chat overlay over cdewx's stream" width="96%" />
 </p>
 
-The fixed Following overlay over the fullscreen video — live followed channels, viewer counts, active-channel highlight, the same tall layout and the same custom scrollbar.
+**cdewx** in fullscreen with the pinned **CHAT** pill open. Fullscreen overlay panels run from the 42 px top margin to the 42 px bottom margin; the chat overlay uses a `#0f0f12` header bar, pitch black `#000000` body, no outer frame, live viewer count and a Following-style scrollbar.
 
-### Compact chat type box
+### Fullscreen Following overlay — summit1g
 
 <p align="center">
-  <img src="docs/screenshots/compact-input.png" alt="Compact chat type box" width="96%" />
+  <img src="docs/screenshots/fullscreen-following.png" alt="Fullscreen Following overlay over summit1g's stream" width="96%" />
 </p>
 
-Start typing anywhere in the player to open the compact type box. Its bottom edge lines up with the bottom of the fullscreen chat/Following overlays. **Enter** sends the message through Twitch IRC; **Esc** cancels and closes the box, even after clicking outside it.
+The fixed Following overlay over **summit1g**'s fullscreen stream — live followed channels including **Quin69**, **cdewx** and **Mendo**, viewer counts, active-channel highlight, category line (`summit1g - World of Warcraft`), the same tall layout and the same custom scrollbar.
+
+### Compact chat type box — cdewx
+
+<p align="center">
+  <img src="docs/screenshots/compact-input.png" alt="Compact chat type box over cdewx's fullscreen stream" width="96%" />
+</p>
+
+Start typing anywhere in **cdewx**'s fullscreen player to open the compact type box. Its bottom edge lines up with the bottom of the fullscreen chat/Following overlays. **Enter** sends the message through Twitch IRC; **Esc** cancels and closes the box, even after clicking outside it.
 
 ---
 
@@ -218,7 +218,7 @@ primetime-twitch-player/
 - Top-right minimize/close buttons and CHAT/FOLLOWING pills now use the `#0f0f12` background, muted gray (`#9999a8`) icons/text and borders, and the Segoe UI font.
 - Following title (`FOLLOWING`) and the streamer-category line are white (category in Segoe UI Bold); the CHAT header title is white and the chat message list uses Segoe UI in both windowed and fullscreen modes.
 - Added a windowed-chat showcase recording (GIF + 1080p60 MP4) under `docs/showcase/`: launch windowed, dock chat, minimize the video while chat stays live, drag chat and browser windows, restore the video with chat snapping back, and move the video with docked chat following.
-- Refreshed all README screenshots with bright public gameplay imagery (Counter-Strike 2, Forza Horizon 6, Minecraft Dungeons II, Grand Theft Auto VI) and removed the streamer-cam overlay.
+- Refreshed all README screenshots with live captures from the channels **summit1g**, **Quin69**, **Mendo** and **cdewx** (player window, docked chat, windowed Following panel, fullscreen chat + Following overlays, and compact type box).
 
 ### v1.1.0
 
