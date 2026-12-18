@@ -203,12 +203,18 @@ try {
     # 2. Twitch hover overlay suppressed, custom window controls and the new vertical Following/Chat
     # toggle buttons injected (hidden by default, stacked under the close button).
     $ui = Wait-Until -TimeoutSeconds 10 -Label 'player overlay suppression and window controls' -Condition {
-        $json = Invoke-CdpEval -Port $port -Expression '(() => { const top = document.querySelector(".video-player__overlay .top-bar"); const info = document.querySelector(".stream-info-card"); const c = document.getElementById("twitch-borderless-controls"); const t = document.getElementById("twitch-borderless-toggles"); const cs = c ? getComputedStyle(c) : null; const ts = t ? getComputedStyle(t) : null; const rc = function (el) { const r = el.getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height }; }; const cb = c ? c.querySelector("button[data-tb-action=exit]") : null; const sb = t ? t.querySelector("button[data-tb-toggle=sidebar]") : null; const ch = t ? t.querySelector("button[data-tb-toggle=chat]") : null; return { topDisplay: top ? getComputedStyle(top).display : "", infoDisplay: info ? getComputedStyle(info).display : "", controls: !!c, toggles: !!t, opacity: cs ? cs.opacity : "", tOpacity: ts ? ts.opacity : "", buttons: c ? Array.from(c.querySelectorAll("button")).map(function (b) { return b.getAttribute("data-tb-action"); }) : [], toggleButtons: t ? Array.from(t.querySelectorAll("button")).map(function (b) { return b.getAttribute("data-tb-action"); }) : [], labels: t ? Array.from(t.querySelectorAll(".tb-label")).map(function (l) { return l.textContent; }) : [], closeRect: cb ? rc(cb) : null, sidebarRect: sb ? rc(sb) : null, chatRect: ch ? rc(ch) : null }; })()'
+        $json = Invoke-CdpEval -Port $port -Expression '(() => { const top = document.querySelector(".video-player__overlay .top-bar"); const info = document.querySelector(".stream-info-card"); const c = document.getElementById("twitch-borderless-controls"); const t = document.getElementById("twitch-borderless-toggles"); const cs = c ? getComputedStyle(c) : null; const ts = t ? getComputedStyle(t) : null; const rc = function (el) { const r = el.getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height }; }; const cb = c ? c.querySelector("button[data-tb-action=exit]") : null; const sb = t ? t.querySelector("button[data-tb-toggle=sidebar]") : null; const ch = t ? t.querySelector("button[data-tb-toggle=chat]") : null; const st = function (el) { if (!el) { return null; } const s = getComputedStyle(el); return { bg: s.backgroundColor, border: s.borderTopColor, color: s.color }; }; const lbl = t ? t.querySelector(".tb-label") : null; return { topDisplay: top ? getComputedStyle(top).display : "", infoDisplay: info ? getComputedStyle(info).display : "", controls: !!c, toggles: !!t, opacity: cs ? cs.opacity : "", tOpacity: ts ? ts.opacity : "", buttons: c ? Array.from(c.querySelectorAll("button")).map(function (b) { return b.getAttribute("data-tb-action"); }) : [], toggleButtons: t ? Array.from(t.querySelectorAll("button")).map(function (b) { return b.getAttribute("data-tb-action"); }) : [], labels: t ? Array.from(t.querySelectorAll(".tb-label")).map(function (l) { return l.textContent; }) : [], closeRect: cb ? rc(cb) : null, sidebarRect: sb ? rc(sb) : null, chatRect: ch ? rc(ch) : null, closeStyle: st(cb), toggleStyle: st(ch), labelFont: lbl ? getComputedStyle(lbl).fontFamily : "" }; })()'
         $u = $json | ConvertFrom-Json
         $hidden = ($u.topDisplay -eq 'none') -or ($u.infoDisplay -eq 'none')
         if ($hidden -and $u.controls -and $u.toggles -and $u.buttons -contains 'minimize' -and $u.buttons -contains 'exit') { return $u }
         return $null
     }
+    foreach ($st in @($ui.closeStyle, $ui.toggleStyle)) {
+        if ($st.bg -ne 'rgb(15, 15, 18)' -or $st.border -ne 'rgb(0, 0, 0)' -or $st.color -ne 'rgb(255, 255, 255)') {
+            throw "Window chrome style mismatch (expected #0f0f12 background, black border, white text): $($st | ConvertTo-Json -Compress)"
+        }
+    }
+    if ($ui.labelFont -notmatch 'Segoe UI') { throw "Toggle label font should be Segoe UI, got: $($ui.labelFont)" }
     if ($ui.buttons -contains 'toggle-sidebar' -or $ui.buttons -contains 'toggle-chat') { throw 'Old chat/following buttons are still in the top-right window control row.' }
     if (($ui.toggleButtons -join ',') -ne 'toggle-chat,toggle-sidebar') { throw "Unexpected toggle buttons: $($ui.toggleButtons -join ', ')" }
     if (($ui.labels -join ',') -ne 'CHAT,FOLLOWING') { throw "Unexpected toggle labels: $($ui.labels -join ', ')" }
@@ -469,9 +475,9 @@ try {
     $null = Wait-Until -TimeoutSeconds 4 -Label 'type box closed by Escape on the focused edit' -Condition { -not [SmokeWin]::IsWindowVisible($popupAgain.Hwnd) }
     Pass ("Typing in fullscreen opens the compact chat type box at bottom center (screen center x={0}, box {1},{2}) with the typed text; Esc closes it even after clicking outside, without touching the chat window or leaving fullscreen" -f $screen.Width, $popupFull.Rect.Left, $popupFull.Rect.Top)
 
-    # 10c. Fullscreen overlays: both toggle pills stay pinned, panels are fixed overlays on top of
-    # the video to the left of the pills, and Chat/Following are mutually exclusive.
-    $toggleStateExpr = '(() => { const t = document.getElementById("twitch-borderless-toggles"); const c = document.getElementById("twitch-borderless-controls"); return { tCls: t.className, cCls: c.className, chatCls: t.querySelector("button[data-tb-toggle=chat]").className, sbCls: t.querySelector("button[data-tb-toggle=sidebar]").className }; })()'
+    # 10c. Fullscreen overlays: Chat pins only the CHAT pill (minimize/close and FOLLOWING fade
+    # away), Following pins the chrome as before; Chat/Following are mutually exclusive.
+    $toggleStateExpr = '(() => { const t = document.getElementById("twitch-borderless-toggles"); const c = document.getElementById("twitch-borderless-controls"); const sb = t.querySelector("button[data-tb-toggle=sidebar]"); const ch = t.querySelector("button[data-tb-toggle=chat]"); return { tCls: t.className, cCls: c.className, chatCls: ch.className, sbCls: sb.className, cOpacity: parseFloat(getComputedStyle(c).opacity), tOpacity: parseFloat(getComputedStyle(t).opacity), sbOpacity: parseFloat(getComputedStyle(sb).opacity), chatOpacity: parseFloat(getComputedStyle(ch).opacity), sbPe: getComputedStyle(sb).pointerEvents }; })()'
     $null = Invoke-CdpEval -Port $port -Expression "document.querySelector('#twitch-borderless-toggles button[data-tb-action=toggle-chat]').click(); 'clicked'"
     $chatFs = Wait-Until -TimeoutSeconds 25 -Label 'chat overlay panel in fullscreen' -Condition {
         $h = [SmokeWin]::FindWindow([uint32]$app.Id, 'Primetime Chat')
@@ -485,8 +491,12 @@ try {
         if ($st.ok -and $st.inputHidden) { return [pscustomobject]@{ Hwnd = $h; Rect = $r } }
         return $null
     }
-    $overlayState = (Invoke-CdpEval -Port $port -Expression $toggleStateExpr) | ConvertFrom-Json
-    if ($overlayState.tCls -notmatch 'tb-pinned' -or $overlayState.chatCls -notmatch 'tb-open') { throw 'Fullscreen chat overlay should pin the buttons and flip the Chat arrow.' }
+    $overlayState = Wait-Until -TimeoutSeconds 5 -Label 'fullscreen chat chrome fades away' -Condition {
+        $st = (Invoke-CdpEval -Port $port -Expression $toggleStateExpr) | ConvertFrom-Json
+        if ($st.tCls -match 'tb-pinned' -and $st.tCls -match 'tb-chat-only' -and $st.chatCls -match 'tb-open' -and $st.cCls -notmatch 'tb-pinned' -and $st.cOpacity -lt 0.01 -and $st.sbOpacity -lt 0.01 -and $st.sbPe -eq 'none' -and $st.chatOpacity -gt 0.99 -and $st.tOpacity -gt 0.99) { return $st }
+        return $null
+    }
+    if ($null -eq $overlayState) { throw 'Fullscreen chat overlay should keep the CHAT pill visible while minimize/close and FOLLOWING fade away.' }
     $fullStill = [SmokeWin]::Rect($hwnd)
     if ([Math]::Abs(($fullStill.Right - $fullStill.Left) - $screen.Width) -gt 2 -or [Math]::Abs(($fullStill.Bottom - $fullStill.Top) - $screen.Height) -gt 2) { throw 'Opening the chat overlay changed the fullscreen window size.' }
 
@@ -494,25 +504,25 @@ try {
     $state2 = Wait-Until -TimeoutSeconds 8 -Label 'following overlay replaces chat overlay' -Condition {
         if ([SmokeWin]::IsWindowVisible($chatFs.Hwnd) -or (Get-Content $settingsFile -Raw) -notmatch '(?m)^sidebar=1\s*$') { return $null }
         $st = (Invoke-CdpEval -Port $port -Expression $toggleStateExpr) | ConvertFrom-Json
-        if ($st.sbCls -match 'tb-open' -and $st.chatCls -notmatch 'tb-open' -and $st.tCls -match 'tb-pinned') { return $st }
+        if ($st.sbCls -match 'tb-open' -and $st.chatCls -notmatch 'tb-open' -and $st.tCls -match 'tb-pinned' -and $st.tCls -notmatch 'tb-chat-only' -and $st.cCls -match 'tb-pinned' -and $st.sbOpacity -gt 0.99) { return $st }
         return $null
     }
-    if ($state2.sbCls -notmatch 'tb-open' -or $state2.chatCls -match 'tb-open' -or $state2.tCls -notmatch 'tb-pinned') { throw 'Following overlay should be active while Chat is closed and keep the buttons pinned.' }
+    if ($null -eq $state2) { throw 'Following overlay should replace Chat, restore all chrome and keep the buttons pinned.' }
 
     $null = Invoke-CdpEval -Port $port -Expression "document.querySelector('#twitch-borderless-toggles button[data-tb-action=toggle-chat]').click(); 'clicked'"
     $state3 = Wait-Until -TimeoutSeconds 8 -Label 'chat overlay replaces following overlay' -Condition {
         if (-not [SmokeWin]::IsWindowVisible($chatFs.Hwnd)) { return $null }
         $st = (Invoke-CdpEval -Port $port -Expression $toggleStateExpr) | ConvertFrom-Json
-        if ($st.chatCls -match 'tb-open' -and $st.sbCls -notmatch 'tb-open') { return $st }
+        if ($st.chatCls -match 'tb-open' -and $st.sbCls -notmatch 'tb-open' -and $st.tCls -match 'tb-chat-only' -and $st.cCls -notmatch 'tb-pinned') { return $st }
         return $null
     }
-    if ($state3.chatCls -notmatch 'tb-open' -or $state3.sbCls -match 'tb-open') { throw 'Chat overlay should close Following when opened.' }
+    if ($null -eq $state3) { throw 'Chat overlay should close Following and fade the minimize/close/FOLLOWING chrome again.' }
 
     $null = Invoke-CdpEval -Port $port -Expression "document.querySelector('#twitch-borderless-toggles button[data-tb-action=toggle-chat]').click(); 'clicked'"
     $null = Wait-Until -TimeoutSeconds 8 -Label 'chat overlay closed by the Chat pill' -Condition { -not [SmokeWin]::IsWindowVisible($chatFs.Hwnd) }
     $state4 = (Invoke-CdpEval -Port $port -Expression $toggleStateExpr) | ConvertFrom-Json
-    if ($state4.tCls -match 'tb-pinned') { throw 'Toggle buttons should unpin when no fullscreen overlay is open.' }
-    Pass ("Fullscreen overlays work: fixed chat panel {0},{1} {2}x{3} over the video to the left of the pinned CHAT/FOLLOWING pills, mutually exclusive with the Following overlay" -f $chatFs.Rect.Left, $chatFs.Rect.Top, ($chatFs.Rect.Right - $chatFs.Rect.Left), ($chatFs.Rect.Bottom - $chatFs.Rect.Top))
+    if ($state4.tCls -match 'tb-pinned' -or $state4.tCls -match 'tb-chat-only' -or $state4.cCls -match 'tb-pinned') { throw 'Chrome should unpin when no fullscreen overlay is open.' }
+    Pass ("Fullscreen overlays work: fixed chat panel {0},{1} {2}x{3} over the video; in fullscreen chat only the CHAT pill stays pinned while minimize/close and FOLLOWING fade away; mutually exclusive with the Following overlay" -f $chatFs.Rect.Left, $chatFs.Rect.Top, ($chatFs.Rect.Right - $chatFs.Rect.Left), ($chatFs.Rect.Bottom - $chatFs.Rect.Top))
 
     $null = Invoke-Cdp -CdpArgs @('key', "$port", 'Escape', 'Escape', '27')
     Start-Sleep -Milliseconds 900
@@ -605,7 +615,7 @@ try {
     $winCx = ($popupWin.Rect.Left + $popupWin.Rect.Right) / 2
     $liveMainRect = [SmokeWin]::Rect($hwnd)
     $mainCx = (($liveMainRect.Left + $liveMainRect.Right) / 2)
-    if ([Math]::Abs($winCx - $mainCx) -gt 8) { throw ("Windowed chat type box is not centered under the video: box center {0}, window center {1}" -f $winCx, $mainCx) }
+    if ([Math]::Abs($winCx - $mainCx) -gt 8) { throw ("Windowed chat type box is not centered under the video: box center {0}, window center {1}, box {2},{3} {4}x{5}, main {6},{7} {8}x{9}" -f $winCx, $mainCx, $popupWin.Rect.Left, $popupWin.Rect.Top, ($popupWin.Rect.Right - $popupWin.Rect.Left), ($popupWin.Rect.Bottom - $popupWin.Rect.Top), $liveMainRect.Left, $liveMainRect.Top, ($liveMainRect.Right - $liveMainRect.Left), ($liveMainRect.Bottom - $liveMainRect.Top)) }
     [SmokeWin]::PressKey($popupWin.Edit, 0x0D)
     $null = Wait-Until -TimeoutSeconds 5 -Label 'type box closed by Enter' -Condition {
         (-not [SmokeWin]::IsWindowVisible($popupWin.Hwnd)) -and ((Get-Content $logFile -Raw) -match 'Chat send skipped: not logged in\.')

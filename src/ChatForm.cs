@@ -40,6 +40,7 @@ namespace TwitchBorderless
           '[data-a-target=""chat-line-message""] button{display:none!important;}' +
           'button[aria-label^=""Click to reply to @""]{display:none!important;}' +
           'html,body{background:#000000!important;}' +
+          'html,body,.chat-room,.chat-room *{font-family:""Segoe UI"",system-ui,sans-serif!important;}' +
           'html.tb-overlay,html.tb-overlay body{background:#000000!important;}' +
           '.chat-room,section.chat-room,.stream-chat,.chat-room__content,.scrollable-area,.chat-scrollable-area__message-container{background:#000000!important;}' +
           '.chat-room__content{height:100%!important;}' +
@@ -662,7 +663,7 @@ namespace TwitchBorderless
                 sf.Alignment = StringAlignment.Near;
                 sf.FormatFlags = StringFormatFlags.NoWrap;
                 sf.Trimming = StringTrimming.EllipsisCharacter;
-                using (SolidBrush titleBrush = new SolidBrush(Color.FromArgb(153, 153, 168)))
+                using (SolidBrush titleBrush = new SolidBrush(Color.White))
                 {
                     g.DrawString("CHAT", _overlayTitleFont, titleBrush,
                         new RectangleF(_headerRect.Left + S(14f), _headerRect.Top + S(3f), _headerRect.Width - S(28f), S(30f)), sf);

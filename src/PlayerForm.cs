@@ -57,6 +57,7 @@ namespace TwitchBorderless
         private bool _sidebarWasOpenBeforeFullscreen;
         private bool _chatWasOpenBeforeFullscreen;
         private long? _lastCurrentViewers;
+        private string _currentCategory = string.Empty;
         private bool _followsBusy;
         private bool _followsLoaded;
         private DateTime _followsLastFetchUtc = DateTime.MinValue;
@@ -1393,14 +1394,17 @@ namespace TwitchBorderless
             }
             _channel = normalized;
             _lastCurrentViewers = null;
+            _currentCategory = _sidebar.GetCategoryForChannel(_channel);
             _playerUrl = AppSettings.BuildPlayerUrl(_channel);
             _settings.Channel = normalized;
             SaveSettings();
             UpdateWindowTitle();
             _sidebar.SetActiveChannel(_channel);
+            _sidebar.SetActiveCategory(_currentCategory);
             UpdateChatChannel();
             Logger.Write("Channel changed to " + _channel);
             NavigateToPlayer();
+            RefreshChatViewersAsync();
         }
 
         private void UpdateWindowTitle()
@@ -1945,10 +1949,18 @@ namespace TwitchBorderless
             LayoutContent();
             UpdateNormalBounds();
             _sidebar.SetActiveChannel(_channel);
+            if (!string.IsNullOrEmpty(_currentCategory))
+            {
+                _sidebar.SetActiveCategory(_currentCategory);
+            }
             _settings.SidebarVisible = visible;
             SaveSettings();
             UpdateToggleButtons();
             Logger.Write("SidebarVisible=" + visible);
+            if (visible)
+            {
+                RefreshChatViewersAsync();
+            }
             if (visible && !_followsBusy
                 && (!_followsLoaded || (DateTime.UtcNow - _followsLastFetchUtc).TotalSeconds > 30.0))
             {
@@ -2032,20 +2044,27 @@ namespace TwitchBorderless
                     _followsLoaded = true;
                     _followsLastFetchUtc = DateTime.UtcNow;
                     long? currentViewers = null;
+                    string currentCategory = string.Empty;
                     for (int i = 0; i < result.Channels.Count; i++)
                     {
                         if (string.Equals(result.Channels[i].Login, _channel, StringComparison.OrdinalIgnoreCase))
                         {
                             currentViewers = result.Channels[i].Viewers;
+                            currentCategory = result.Channels[i].GameName ?? string.Empty;
                             break;
                         }
                     }
                     _lastCurrentViewers = currentViewers;
+                    if (!string.IsNullOrEmpty(currentCategory))
+                    {
+                        _currentCategory = currentCategory;
+                    }
+                    _sidebar.SetActiveCategory(_currentCategory);
                     if (_chatForm != null && !_chatForm.IsDisposed && _chatForm.Visible)
                     {
                         _chatForm.SetLiveCount(_lastCurrentViewers);
-                        RefreshChatViewersAsync();
                     }
+                    RefreshChatViewersAsync();
                     string account = !string.IsNullOrEmpty(auth.AccountLogin) ? auth.AccountLogin : result.AccountLogin;
                     Logger.Write("Follows loaded: {0} channels, {1} live, account={2}.",
                         _sidebar.ChannelCount, _sidebar.LiveCount, account);
@@ -2264,33 +2283,46 @@ namespace TwitchBorderless
         {
             ChatForm form = _chatForm;
             string channel = _channel;
-            if (form == null || form.IsDisposed || !form.Visible)
+            if (form != null && !form.IsDisposed && form.Visible)
             {
-                return;
+                form.SetLiveCount(_lastCurrentViewers);
             }
-            form.SetLiveCount(_lastCurrentViewers);
             CoreWebView2 core = CurrentCore;
             if (core == null)
             {
                 return;
             }
-            long? viewers = await FollowsService.GetStreamViewersAsync(core, channel);
+            StreamStatus status = await FollowsService.GetStreamStatusAsync(core, channel);
             if (_isClosing || IsDisposed)
             {
                 return;
             }
-            if (viewers.HasValue && string.Equals(channel, _channel, StringComparison.OrdinalIgnoreCase))
+            if (!string.Equals(channel, _channel, StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+            long? viewers = status != null ? status.Viewers : null;
+            if (viewers.HasValue)
             {
                 _lastCurrentViewers = viewers;
             }
-            if (string.Equals(channel, _channel, StringComparison.OrdinalIgnoreCase))
+            string category = status != null ? (status.Category ?? string.Empty) : string.Empty;
+            if (!string.IsNullOrEmpty(category))
             {
-                Logger.Write(viewers.HasValue
-                    ? "Chat live count: " + viewers.Value.ToString(CultureInfo.InvariantCulture) + " viewers."
-                    : "Chat live count: using fallback viewers.");
+                _currentCategory = category;
             }
+            else if (string.IsNullOrEmpty(_currentCategory))
+            {
+                _currentCategory = _sidebar.GetCategoryForChannel(_channel);
+            }
+            _sidebar.SetActiveCategory(_currentCategory);
+            Logger.Write(viewers.HasValue
+                ? "Chat live count: " + viewers.Value.ToString(CultureInfo.InvariantCulture) + " viewers" +
+                  (string.IsNullOrEmpty(_currentCategory) ? "." : ", category=" + _currentCategory + ".")
+                : "Chat live count: using fallback viewers" +
+                  (string.IsNullOrEmpty(_currentCategory) ? "." : ", category=" + _currentCategory + "."));
             form = _chatForm;
-            if (form != null && !form.IsDisposed && form.Visible && string.Equals(channel, _channel, StringComparison.OrdinalIgnoreCase))
+            if (form != null && !form.IsDisposed && form.Visible)
             {
                 form.SetLiveCount(viewers ?? _lastCurrentViewers);
             }
@@ -2307,10 +2339,14 @@ namespace TwitchBorderless
             {
                 string sidebar = _sidebarVisible ? "true" : "false";
                 string chat = IsChatVisible() ? "true" : "false";
-                bool pinned = IsFullscreenActive && (_sidebarVisible || IsChatVisible());
+                // Fullscreen Following overlay pins the chrome as before. Fullscreen chat overlay
+                // keeps only the CHAT pill pinned; minimize/close and the FOLLOWING pill fade away.
+                bool pinned = IsFullscreenActive && _sidebarVisible && !IsChatVisible();
+                bool chatOnly = IsFullscreenActive && IsChatVisible() && !_sidebarVisible;
                 core.ExecuteScriptAsync("window.__tbSetToggleState && (window.__tbSetToggleState('sidebar', "
                     + sidebar + "), window.__tbSetToggleState('chat', " + chat + "));"
-                    + "window.__tbSetChromePinned && window.__tbSetChromePinned(" + (pinned ? "true" : "false") + ");"
+                    + "window.__tbSetChromePinned && window.__tbSetChromePinned(" + (pinned ? "true" : "false")
+                    + ", " + (chatOnly ? "true" : "false") + ");"
                     + "window.__tbSetResizeEnabled && window.__tbSetResizeEnabled(" + (IsFullscreenActive ? "false" : "true") + ");");
             }
             catch

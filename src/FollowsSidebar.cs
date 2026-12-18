@@ -23,6 +23,7 @@ namespace TwitchBorderless
         private bool _refreshing;
         private string _errorText = string.Empty;
         private string _activeLogin = string.Empty;
+        private string _activeCategory = string.Empty;
 
         private int _hoverRow = -1;
         private bool _hoverRefresh;
@@ -193,8 +194,56 @@ namespace TwitchBorderless
 
         public void SetActiveChannel(string login)
         {
-            _activeLogin = login ?? string.Empty;
+            string normalized = login ?? string.Empty;
+            if (!string.Equals(_activeLogin, normalized, StringComparison.OrdinalIgnoreCase))
+            {
+                _activeCategory = string.Empty;
+            }
+            _activeLogin = normalized;
             Invalidate();
+        }
+
+        public void SetActiveCategory(string category)
+        {
+            string normalized = category ?? string.Empty;
+            if (!string.Equals(_activeCategory, normalized, StringComparison.Ordinal))
+            {
+                _activeCategory = normalized;
+                Invalidate();
+            }
+        }
+
+        public string GetCategoryForChannel(string login)
+        {
+            if (string.IsNullOrEmpty(login))
+            {
+                return string.Empty;
+            }
+            for (int i = 0; i < _channels.Count; i++)
+            {
+                if (string.Equals(_channels[i].Login, login, StringComparison.OrdinalIgnoreCase))
+                {
+                    return _channels[i].GameName ?? string.Empty;
+                }
+            }
+            return string.Empty;
+        }
+
+        private string GetActiveDisplayName()
+        {
+            for (int i = 0; i < _channels.Count; i++)
+            {
+                if (string.Equals(_channels[i].Login, _activeLogin, StringComparison.OrdinalIgnoreCase))
+                {
+                    string display = _channels[i].DisplayName;
+                    if (!string.IsNullOrEmpty(display))
+                    {
+                        return display;
+                    }
+                    break;
+                }
+            }
+            return _activeLogin;
         }
 
         // ------------------------------------------------------------------
@@ -222,7 +271,7 @@ namespace TwitchBorderless
 
         private int HeaderHeight
         {
-            get { return S(58f); }
+            get { return S(80f); }
         }
 
         private int RowHeight
@@ -410,7 +459,7 @@ namespace TwitchBorderless
             _refreshRect = new Rectangle(Width - S(5f) - iconSize, iconTop, iconSize, iconSize);
 
             float titleWidth = Math.Max(S(40f), _refreshRect.X - S(7f) - S(14f));
-            using (SolidBrush textBrush = new SolidBrush(Color.FromArgb(153, 153, 168)))
+            using (SolidBrush textBrush = new SolidBrush(Color.White))
             using (StringFormat sf = new StringFormat())
             {
                 sf.LineAlignment = StringAlignment.Near;
@@ -434,6 +483,20 @@ namespace TwitchBorderless
                         sf.FormatFlags = StringFormatFlags.NoWrap;
                         g.DrawString(liveText, _liveFont, liveBrush,
                             new RectangleF(S(15f), S(34f), Width - S(70f), S(18f)), sf);
+                    }
+                }
+                if (!string.IsNullOrEmpty(_activeCategory) && !string.IsNullOrEmpty(_activeLogin))
+                {
+                    string categoryText = GetActiveDisplayName() + " - " + _activeCategory;
+                    using (SolidBrush categoryBrush = new SolidBrush(Color.White))
+                    using (StringFormat sf = new StringFormat())
+                    {
+                        sf.LineAlignment = StringAlignment.Near;
+                        sf.Alignment = StringAlignment.Near;
+                        sf.FormatFlags = StringFormatFlags.NoWrap;
+                        sf.Trimming = StringTrimming.EllipsisCharacter;
+                        g.DrawString(categoryText, _metaBoldFont, categoryBrush,
+                            new RectangleF(S(15f), S(55f), Width - S(28f), S(20f)), sf);
                     }
                 }
             }

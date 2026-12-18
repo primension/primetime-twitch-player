@@ -78,20 +78,20 @@ namespace TwitchBorderless
       '#' + ZONE_ID + ':hover::after{opacity:1;}' +
       '#' + CONTROLS_ID + '{position:fixed!important;top:8px!important;right:10px!important;z-index:2147483647!important;display:flex!important;gap:4px!important;align-items:center!important;opacity:0!important;visibility:visible!important;pointer-events:none!important;transition:opacity 200ms ease!important;}' +
       '#' + CONTROLS_ID + '.tb-visible{opacity:1!important;pointer-events:auto!important;}' +
-      '#' + CONTROLS_ID + ' button{appearance:none!important;-webkit-appearance:none!important;box-sizing:border-box!important;width:30px!important;height:26px!important;min-width:0!important;min-height:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border-radius:7px!important;background:#000000!important;border:1px solid rgba(255,255,255,0.24)!important;color:#f3f3f7!important;cursor:pointer!important;padding:0!important;margin:0!important;line-height:0!important;font:inherit!important;box-shadow:0 2px 8px rgba(0,0,0,0.35)!important;text-shadow:none!important;transition:background 120ms ease,color 120ms ease!important;}' +
-      '#' + CONTROLS_ID + ' button:hover{background:#000000!important;border-color:rgba(255,255,255,0.42)!important;color:#ffffff!important;}' +
-      '#' + CONTROLS_ID + ' button[data-tb-action=""exit""]:hover{background:rgba(180,45,60,0.95)!important;border-color:rgba(180,45,60,0.95)!important;}' +
+      '#' + CONTROLS_ID + ' button{appearance:none!important;-webkit-appearance:none!important;box-sizing:border-box!important;width:30px!important;height:26px!important;min-width:0!important;min-height:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border-radius:7px!important;background:#0f0f12!important;border:1px solid #000000!important;color:#ffffff!important;cursor:pointer!important;padding:0!important;margin:0!important;line-height:0!important;font:inherit!important;font-family:""Segoe UI"",system-ui,sans-serif!important;box-shadow:0 2px 8px rgba(0,0,0,0.35)!important;text-shadow:none!important;transition:background 120ms ease,color 120ms ease!important;}' +
+      '#' + CONTROLS_ID + ' button:hover{background:#0f0f12!important;border-color:#000000!important;color:#ffffff!important;}' +
       '#' + CONTROLS_ID + ' svg{width:12px!important;height:12px!important;display:block!important;pointer-events:none!important;}' +
       '#' + TOGGLES_ID + '{position:fixed!important;top:42px!important;right:10px!important;z-index:2147483647!important;display:flex!important;flex-direction:column!important;gap:6px!important;align-items:flex-end!important;opacity:0!important;visibility:visible!important;pointer-events:none!important;transition:opacity 200ms ease!important;}' +
       '#' + TOGGLES_ID + '.tb-visible{opacity:1!important;pointer-events:auto!important;}' +
       '#' + CONTROLS_ID + '.tb-pinned,#' + TOGGLES_ID + '.tb-pinned{opacity:1!important;pointer-events:auto!important;}' +
-      '#' + TOGGLES_ID + ' button{position:relative!important;appearance:none!important;-webkit-appearance:none!important;box-sizing:border-box!important;width:28px!important;height:126px!important;min-width:0!important;min-height:0!important;display:block!important;border-radius:9px!important;background:#000000!important;border:1px solid rgba(255,255,255,0.24)!important;color:#d4d4de!important;cursor:pointer!important;padding:0!important;margin:0!important;line-height:1!important;font:inherit!important;box-shadow:0 2px 8px rgba(0,0,0,0.35)!important;text-shadow:none!important;transition:background 120ms ease,border-color 120ms ease,color 120ms ease!important;}' +
+      '#' + TOGGLES_ID + ' button{position:relative!important;appearance:none!important;-webkit-appearance:none!important;box-sizing:border-box!important;width:28px!important;height:126px!important;min-width:0!important;min-height:0!important;display:block!important;border-radius:9px!important;background:#0f0f12!important;border:1px solid #000000!important;color:#ffffff!important;cursor:pointer!important;padding:0!important;margin:0!important;line-height:1!important;font:inherit!important;font-family:""Segoe UI"",system-ui,sans-serif!important;box-shadow:0 2px 8px rgba(0,0,0,0.35)!important;text-shadow:none!important;transition:background 120ms ease,border-color 120ms ease,color 120ms ease,opacity 200ms ease!important;}' +
       '#' + TOGGLES_ID + ' button[data-tb-action=""toggle-chat""]{height:104px!important;}' +
-      '#' + TOGGLES_ID + ' button:hover{background:#000000!important;border-color:rgba(255,255,255,0.42)!important;color:#ffffff!important;}' +
-      '#' + TOGGLES_ID + ' button.tb-open{background:#000000!important;border-color:rgba(255,255,255,0.46)!important;color:#ffffff!important;}' +
+      '#' + TOGGLES_ID + ' button:hover{background:#0f0f12!important;border-color:#000000!important;color:#ffffff!important;}' +
+      '#' + TOGGLES_ID + ' button.tb-open{background:#0f0f12!important;border-color:#000000!important;color:#ffffff!important;}' +
+      '#' + TOGGLES_ID + '.tb-chat-only button[data-tb-action=""toggle-sidebar""]{opacity:0!important;pointer-events:none!important;}' +
       '#' + TOGGLES_ID + ' svg.tb-chevron{position:absolute!important;top:9px!important;left:50%!important;width:12px!important;height:12px!important;margin-left:-6px!important;display:block!important;transition:transform 160ms ease!important;pointer-events:none!important;}' +
       '#' + TOGGLES_ID + ' button.tb-open svg.tb-chevron{transform:rotate(180deg)!important;}' +
-      '#' + TOGGLES_ID + ' .tb-label{position:absolute!important;top:26px!important;bottom:8px!important;left:0!important;right:0!important;display:flex!important;align-items:center!important;justify-content:center!important;writing-mode:vertical-rl!important;font:700 10px/1 sans-serif!important;letter-spacing:0.4px!important;text-transform:uppercase!important;pointer-events:none!important;}' +
+      '#' + TOGGLES_ID + ' .tb-label{position:absolute!important;top:26px!important;bottom:8px!important;left:0!important;right:0!important;display:flex!important;align-items:center!important;justify-content:center!important;writing-mode:vertical-rl!important;font:700 10px/1 ""Segoe UI"",system-ui,sans-serif!important;letter-spacing:0.4px!important;text-transform:uppercase!important;pointer-events:none!important;}' +
       '.video-player__overlay .top-bar{display:none!important;}' +
       '.video-player__overlay .stream-info-card{display:none!important;}' +
       '[data-a-target=""player-info-title""],[data-a-target=""player-info-game-name""],[data-a-target=""player-stream-info-social-panel""],[data-a-target=""follow-button""],[data-a-target=""gift-button""],[data-a-target=""subscribe-button""]{display:none!important;}' +
@@ -113,8 +113,7 @@ namespace TwitchBorderless
       '[data-a-target=""player-controls""] button[aria-label*=""Theatre"" i],' +
       '[data-a-target=""player-controls""] button[aria-label*=""Theater"" i],' +
       '[data-a-target=""player-controls""] button[aria-label*=""Picture-in-Picture"" i],' +
-      '[data-a-target=""player-controls""] button[aria-label*=""Mini Player"" i]{display:none!important;pointer-events:none!important;}' +
-      '.tb-forcing-quality [data-a-target=""player-settings-menu""]{opacity:0!important;pointer-events:none!important;}';
+      '[data-a-target=""player-controls""] button[aria-label*=""Mini Player"" i]{display:none!important;pointer-events:none!important;}';
     (document.head || document.documentElement).appendChild(style);
   }
 
@@ -282,6 +281,7 @@ namespace TwitchBorderless
   window.__tbSetToggleState = setToggleState;
 
   var chromePinned = false;
+  var chatOnlyPinned = false;
   var pointerInHotspot = false;
 
   function setChromeVisible(visible) {
@@ -294,17 +294,32 @@ namespace TwitchBorderless
     }
   }
 
-  function setChromePinned(pinned) {
+  function setChromePinned(pinned, chatOnly) {
     chromePinned = !!pinned;
-    var ids = [CONTROLS_ID, TOGGLES_ID];
-    for (var i = 0; i < ids.length; i++) {
-      var el = document.getElementById(ids[i]);
-      if (!el) { continue; }
-      if (chromePinned) { el.classList.add('tb-pinned'); }
-      else { el.classList.remove('tb-pinned'); }
+    chatOnlyPinned = !!chatOnly && !chromePinned;
+    var controls = document.getElementById(CONTROLS_ID);
+    var toggles = document.getElementById(TOGGLES_ID);
+    if (controls) {
+      if (chromePinned) { controls.classList.add('tb-pinned'); }
+      else { controls.classList.remove('tb-pinned'); }
+    }
+    if (toggles) {
+      if (chromePinned || chatOnlyPinned) { toggles.classList.add('tb-pinned'); }
+      else { toggles.classList.remove('tb-pinned'); }
+      if (chatOnlyPinned) { toggles.classList.add('tb-chat-only'); }
+      else { toggles.classList.remove('tb-chat-only'); }
     }
     if (chromePinned) {
       revealControls();
+    } else if (chatOnlyPinned) {
+      // Fullscreen chat overlay: only the CHAT pill stays pinned. Minimize/close fade away
+      // (they reappear briefly when the pointer moves into the top-right corner) and the
+      // FOLLOWING pill fades out.
+      if (controlsHideTimer) {
+        clearTimeout(controlsHideTimer);
+        controlsHideTimer = null;
+      }
+      scheduleControlsHide();
     } else if (!pointerInHotspot) {
       scheduleControlsHide();
     }
@@ -484,7 +499,11 @@ namespace TwitchBorderless
     try {
       var box = document.getElementById(CONTROLS_ID);
       if (!box) { return; }
-      pointerInHotspot = inControlsHotspot(e);
+      var hotspot = inControlsHotspot(e);
+      // While the fullscreen chat overlay is open, hovering the pinned CHAT pill must not keep
+      // the minimize/close buttons visible; only the top corner reveals them again.
+      if (chatOnlyPinned && e.clientY > 40) { hotspot = false; }
+      pointerInHotspot = hotspot;
       if (pointerInHotspot) {
         revealControls();
       } else if ((box.classList.contains('tb-visible') || chromePinned) && !controlsHideTimer) {
@@ -579,64 +598,6 @@ namespace TwitchBorderless
     }
   }, true);
 
-  // Always use Source quality. The embedded player ignores the URL quality parameter, so once
-  // the player is ready we open Settings -> Quality and select the option containing (Source),
-  // keeping the menu invisible while this runs.
-  var qualityPhase = 0;
-  var qualityAttempts = 0;
-  function closeQualityMenu(settings) {
-    try {
-      var menu = document.querySelector('[data-a-target=""player-settings-menu""]');
-      if (menu && menu.getBoundingClientRect().width > 0) {
-        var close = menu.querySelector('button[aria-label=""Close""]') || settings;
-        if (close) { close.click(); }
-      }
-    } catch (err) { }
-  }
-  function resetQualityAttempt(settings) {
-    closeQualityMenu(settings);
-    try { document.documentElement.classList.remove('tb-forcing-quality'); } catch (err) { }
-    qualityPhase = 0;
-    qualityAttempts++;
-  }
-  function ensureSourceQuality() {
-    try {
-      if (qualityPhase !== 0 || qualityAttempts > 12) { return; }
-      var settings = document.querySelector('[data-a-target=""player-settings-button""]');
-      var video = document.querySelector('video');
-      if (!settings || !video || video.readyState < 1) { return; }
-      qualityPhase = 1;
-      try { document.documentElement.classList.add('tb-forcing-quality'); } catch (err) { }
-      settings.click();
-      setTimeout(function () {
-        if (qualityPhase !== 1) { return; }
-        var q = document.querySelector('[data-a-target=""player-settings-menu-item-quality""]');
-        if (!q) { resetQualityAttempt(settings); return; }
-        q.click();
-        qualityPhase = 2;
-        setTimeout(function () {
-          if (qualityPhase !== 2) { return; }
-          var opts = document.querySelectorAll('[data-a-target=""player-settings-submenu-quality-option""]');
-          var source = null;
-          for (var i = 0; i < opts.length; i++) {
-            if (/\(source\)/i.test(opts[i].innerText || opts[i].textContent || '')) { source = opts[i]; break; }
-          }
-          if (!source) { resetQualityAttempt(settings); return; }
-          var input = source.querySelector('input');
-          if (input) { input.click(); } else { source.click(); }
-          setTimeout(function () {
-            if (qualityPhase !== 2) { return; }
-            closeQualityMenu(settings);
-            try { document.documentElement.classList.remove('tb-forcing-quality'); } catch (err) { }
-            qualityPhase = 3;
-          }, 350);
-        }, 350);
-      }, 350);
-    } catch (err) {
-      qualityPhase = 3;
-    }
-  }
-
   function boot() {
     try {
       installStyle();
@@ -646,7 +607,6 @@ namespace TwitchBorderless
       installResizeZones();
       disableExtensions();
       ensureChromeParent();
-      ensureSourceQuality();
     } catch (err) { }
   }
 
@@ -673,7 +633,6 @@ namespace TwitchBorderless
         }
         disableExtensions();
         ensureChromeParent();
-        ensureSourceQuality();
       } catch (err) { }
     }, 1000);
   } catch (err) { }

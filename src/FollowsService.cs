@@ -35,6 +35,12 @@ namespace TwitchBorderless
         public string AccountLogin;
     }
 
+    internal sealed class StreamStatus
+    {
+        public long? Viewers;
+        public string Category = string.Empty;
+    }
+
     internal static class FollowsService
     {
         // Public client id/version used by Twitch's own web client. The user's Twitch web session
@@ -121,10 +127,10 @@ namespace TwitchBorderless
             return context;
         }
 
-        // Current viewer count for the stream, used as the live count in the fullscreen chat
-        // overlay header when a chatter count is not available. Returns null if not logged in
-        // or if Twitch does not return a count.
-        public static async Task<long?> GetStreamViewersAsync(CoreWebView2 core, string channel)
+        // Current stream status (viewer count + category/game) for the active channel. Used for
+        // the live count in the chat overlay header and the category line in the Following panel.
+        // Returns null if not logged in or Twitch does not return stream data.
+        public static async Task<StreamStatus> GetStreamStatusAsync(CoreWebView2 core, string channel)
         {
             if (core == null)
             {
@@ -142,16 +148,22 @@ namespace TwitchBorderless
             }
             string token = auth.Token;
             string deviceId = string.IsNullOrEmpty(auth.DeviceId) ? FallbackDeviceId : auth.DeviceId;
-            return await Task.Run(() => FetchStreamViewers(token, deviceId, login));
+            return await Task.Run(() => FetchStreamStatus(token, deviceId, login));
         }
 
-        private static long? FetchStreamViewers(string token, string deviceId, string login)
+        public static async Task<long?> GetStreamViewersAsync(CoreWebView2 core, string channel)
+        {
+            StreamStatus status = await GetStreamStatusAsync(core, channel);
+            return status != null ? status.Viewers : null;
+        }
+
+        private static StreamStatus FetchStreamStatus(string token, string deviceId, string login)
         {
             try
             {
                 JavaScriptSerializer serializer = new JavaScriptSerializer();
                 Dictionary<string, object> payload = new Dictionary<string, object>();
-                payload["query"] = "query { user(login: \"" + login + "\") { stream { viewersCount } } }";
+                payload["query"] = "query { user(login: \"" + login + "\") { stream { viewersCount game { name } } } }";
                 string body = serializer.Serialize(payload);
                 HttpStatusCode status;
                 string text = SendGql(token, deviceId, body, out status);
@@ -168,22 +180,38 @@ namespace TwitchBorderless
                 Dictionary<string, object> data = GetDict(root, "data");
                 Dictionary<string, object> user = data != null ? GetDict(data, "user") : null;
                 Dictionary<string, object> stream = user != null ? GetDict(user, "stream") : null;
-                object value = stream != null ? GetValue(stream, "viewersCount") : null;
-                if (value == null)
+                if (stream == null)
                 {
                     return null;
                 }
-                if (value is int)
+                StreamStatus result = new StreamStatus();
+                Dictionary<string, object> game = GetDict(stream, "game");
+                if (game != null)
                 {
-                    return (int)value;
+                    result.Category = GetString(game, "name");
                 }
-                if (value is long)
+                object value = GetValue(stream, "viewersCount");
+                if (value != null)
                 {
-                    return (long)value;
+                    if (value is int)
+                    {
+                        result.Viewers = (int)value;
+                    }
+                    else if (value is long)
+                    {
+                        result.Viewers = (long)value;
+                    }
+                    else
+                    {
+                        long count;
+                        if (long.TryParse(Convert.ToString(value, CultureInfo.InvariantCulture),
+                            NumberStyles.Integer, CultureInfo.InvariantCulture, out count))
+                        {
+                            result.Viewers = count;
+                        }
+                    }
                 }
-                long count;
-                return long.TryParse(Convert.ToString(value, CultureInfo.InvariantCulture),
-                    NumberStyles.Integer, CultureInfo.InvariantCulture, out count) ? (long?)count : null;
+                return result;
             }
             catch
             {

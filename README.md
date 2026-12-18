@@ -28,7 +28,7 @@
 
 ## Screenshots
 
-> UI captured from Primetime Twitch Player v1.1.0. Gameplay imagery is from open-source games **0 A.D.** (CC BY-SA 3.0) and **SuperTuxKart**, composited with an illustrative streamer-cam overlay — no real streamers are depicted.
+> UI captured from Primetime Twitch Player. Gameplay imagery uses publicly available screenshots from **Counter-Strike 2**, **Forza Horizon 6**, **Minecraft Dungeons II** and **Grand Theft Auto VI** for illustration only; all game titles, trademarks and imagery belong to their respective owners. No live streamers or streamer-cam overlays are shown.
 
 ### Player window
 
@@ -84,8 +84,7 @@ Start typing anywhere in the player to open the compact type box. Its bottom edg
 
 - **Clean video, no browser bloat.** One tiny native window (~1.2 MB on disk), no installer, no bundled browser, no background service. Uses the Microsoft Edge WebView2 Runtime already present on Windows 10/11.
 - **Truly borderless.** Rounded corners, a black 1 px DWM outer frame, no title bar, no dark grip margin. Drag from anywhere on the video; resize from every edge/corner with a locked 16:9 video area.
-- **Always Source quality.** The player automatically selects the `(Source)` quality option after loading instead of leaving Twitch on Auto.
-- **Chat and Following built in.** A docked windowed chat, a live Following panel, and tall fixed fullscreen overlays — all styled to match, mutually exclusive where it matters, and remembered correctly across fullscreen and restarts.
+- **Chat and Following built in.** A docked windowed chat, a live Following panel showing the current stream category, and tall fixed fullscreen overlays — all styled to match, mutually exclusive where it matters, and remembered correctly across fullscreen and restarts.
 - **Clean player controls.** Twitch's fading bottom bar/shadow, promo/ad card, Clip button, Twitch logo and extra buttons are removed; only play/pause, mute/volume and settings remain.
 - **Chat without opening chat.** Type directly in the video to send messages through Twitch IRC using the app's own login session — the chat window does not even need to be open.
 - **Built for real desktop use.** Toggling chat never steals keyboard focus, dragging chat snaps it back, toggling Following never jumps the main window, and Escape always cancels the type box.
@@ -117,9 +116,8 @@ Start typing anywhere in the player to open the compact type box. Its bottom edg
 | Area | Highlights |
 |---|---|
 | Window | Borderless rounded window, black DWM outer frame, drag from video or top edge, edge/corner resizing, locked 16:9 video area, no black grip margin |
-| Top-right chrome | Auto-hiding black minimize & close buttons, vertical black **CHAT** / **FOLLOWING** pills with directional arrows, pinned in fullscreen when an overlay is open |
-| Video quality | Automatically selects **Source** in Twitch's quality settings on every load, reload, channel switch and login return |
-| Following panel | Live followed channels only, sorted by viewers, active-channel highlight, custom rounded scrollbar, refresh every 60 s / F10, falls back to legacy follows query |
+| Top-right chrome | Auto-hiding minimize & close buttons and vertical **CHAT** / **FOLLOWING** pills with directional arrows, `#0f0f12` background, black borders and white icons/text (Segoe UI labels); fullscreen Following pins the chrome, while fullscreen Chat keeps only the CHAT pill pinned and lets minimize/close and FOLLOWING fade away |
+| Following panel | Live followed channels only, sorted by viewers, active-channel highlight, current stream category line (`Channel - Category`), custom rounded scrollbar, refresh every 60 s / F10, falls back to legacy follows query |
 | Windowed layout | Following is flush against the video and sized to match the chat window; toggling it expands/shrinks the window to the right without moving the main window |
 | Chat window | Docked right of the video with 8 px gap, same height, proportional width; pitch black body, Following-style header with live viewer count and custom scrollbar; minimize + hide buttons; bottom type box; hide-not-close |
 | Chat overlay | Tall fixed fullscreen overlay (42 px top and bottom margins) styled like the Following panel: `#0f0f12` header, `#000000` body, thin rounded scrollbar, `CHAT` + red live count |
@@ -189,11 +187,18 @@ primetime-twitch-player/
 
 ## Changelog
 
+### Unreleased
+
+- Reverted the automatic Source-quality forcing; Twitch's player quality setting behaves normally again.
+- Added the current channel's streaming category to the Following panel header (for example `xQc - Just Chatting`).
+- Fullscreen chat overlay now keeps only the **CHAT** pill pinned; the minimize/close buttons and the **FOLLOWING** pill fade away (minimize/close return briefly when the pointer moves into the top-right corner).
+- Top-right minimize/close buttons and CHAT/FOLLOWING pills now use the `#0f0f12` background, black borders, white icons/text and the Segoe UI font.
+- Following title (`FOLLOWING`) and the streamer-category line are white (category in Segoe UI Bold); the CHAT header title is white and the chat message list uses Segoe UI in both windowed and fullscreen modes.
+
 ### v1.1.0
 
 - **Taller fullscreen overlays:** CHAT and FOLLOWING overlay panels now stretch from a 42 px top margin to a 42 px bottom margin (450×976 on 1920×1080 @125%) instead of the previous fixed 640 px height.
 - **Aligned compact type box:** moved down to a 42 px bottom margin so its bottom edge lines up with the chat/Following overlay bottom; fullscreen positioning now clamps to full screen bounds instead of the taskbar working area.
-- **Always Source quality:** after the player is ready, the app opens Settings → Quality (menu kept invisible) and selects the `(Source)` option automatically on every load, reload, channel switch and login return.
 - **Cleaner Twitch player:** removed the bottom control-bar gradient/shadow, the bottom-left promo/ad card (`ax-overlay` / Music Kit card), Clip button, Twitch logo, fullscreen and extra control buttons; only play/pause, mute/volume and the settings gear remain.
 - **Refreshed screenshots & README:** all gameplay screenshots replaced with bright open-source game scenes (0 A.D., SuperTuxKart) plus an illustrative streamer-cam overlay; README trimmed and updated for v1.1.0.
 
