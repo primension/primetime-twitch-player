@@ -44,38 +44,38 @@ Click the GIF to open the full-resolution **1080p60** video: [`docs/showcase/win
 ### Player window
 
 <p align="center">
-  <img src="docs/screenshots/main-window.png" alt="Main player window with summit1g streamer overlay and bright Fall Guys gameplay" width="92%" />
+  <img src="docs/screenshots/main-window.png" alt="Main player window with mole streamer overlay and bright Planet Coaster 2 water park gameplay" width="92%" />
 </p>
 
 ### Docked chat window
 
 <p align="center">
-  <img src="docs/screenshots/chat-docked.png" alt="Docked chat window next to bright Slime Rancher 2 gameplay" width="96%" />
+  <img src="docs/screenshots/chat-docked.png" alt="Docked chat window next to bright Astroneer gameplay" width="96%" />
 </p>
 
 
 ### Following panel (windowed)
 
 <p align="center">
-  <img src="docs/screenshots/following-windowed.png" alt="Windowed Following panel next to bright Sea of Thieves gameplay" width="96%" />
+  <img src="docs/screenshots/following-windowed.png" alt="Windowed Following panel next to bright Palworld gameplay" width="96%" />
 </p>
 
 ### Fullscreen chat overlay
 
 <p align="center">
-  <img src="docs/screenshots/fullscreen-chat.png" alt="Fullscreen chat overlay over bright Rocket League gameplay" width="96%" />
+  <img src="docs/screenshots/fullscreen-chat.png" alt="Fullscreen chat overlay over bright Disney Dreamlight Valley gameplay" width="96%" />
 </p>
 
 ### Fullscreen Following overlay
 
 <p align="center">
-  <img src="docs/screenshots/fullscreen-following.png" alt="Fullscreen Following overlay over bright It Takes Two gameplay" width="96%" />
+  <img src="docs/screenshots/fullscreen-following.png" alt="Fullscreen Following overlay over bright Minecraft Dungeons II gameplay" width="96%" />
 </p>
 
 ### Compact chat type box
 
 <p align="center">
-  <img src="docs/screenshots/compact-input.png" alt="Compact chat type box over bright Forza Horizon 6 gameplay" width="96%" />
+  <img src="docs/screenshots/compact-input.png" alt="Compact chat type box over bright Astroneer gameplay" width="96%" />
 </p>
 
 
