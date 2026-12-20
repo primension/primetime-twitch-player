@@ -1,207 +1,261 @@
 <div align="center">
-  <img src="docs/screenshots/hero.png" alt="Primetime Twitch Player" width="100%" />
+  <img src="docs/screenshots/android-landscape-chat.jpg" alt="Primetime Twitch Player V2 on Android - live video in landscape with chat open on the right" width="100%" />
 </div>
 
 <h1 align="center">Primetime Twitch Player</h1>
-<p align="center"><strong>A tiny, borderless Twitch player for Windows — live video, docked chat, Following panel, fullscreen overlays and IRC messaging in one native desktop window.</strong></p>
+<p align="center"><strong>Twitch in a clean, fullscreen player - now on Android and Windows.</strong></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20x64-0078D6?style=flat-square" alt="Platform" />
-  <img src="https://img.shields.io/badge/.NET%20Framework-4.x-512BD4?style=flat-square" alt=".NET Framework 4.x" />
-  <img src="https://img.shields.io/badge/WebView2-1.0.4402.50-9146ff?style=flat-square" alt="WebView2 SDK" />
-  <img src="https://img.shields.io/badge/version-1.1.0-ff4d6d?style=flat-square" alt="Version 1.1.0" />
-  <img src="https://img.shields.io/badge/download-~1.2%20MB-22c55e?style=flat-square" alt="Size ~1.2 MB" />
+  <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 8.0+" />
+  <img src="https://img.shields.io/badge/Android%20release-2.4.84-9146FF?style=flat-square" alt="Android v2.4.84" />
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D6?style=flat-square" alt="Windows 10 | 11 x64" />
+  <img src="https://img.shields.io/badge/Windows%20release-1.2.0-0078D6?style=flat-square" alt="Windows v1.2.0" />
 </p>
+
+---
+
+## Download
+
+| Platform | Latest release | Download | Requirements |
+|---|---|---|---|
+| **Android** | **v2.4.84** | [PrimetimeTwitchPlayer-Android-v2.4.84.apk](https://github.com/primension/primetime-twitch-player/releases/download/v2.4.84/PrimetimeTwitchPlayer-Android-v2.4.84.apk) | Android 8.0 or newer |
+| **Windows PC** | **v1.2.0** | [PrimetimeTwitchPlayer-v1.2.0-win-x64.zip](https://github.com/primension/primetime-twitch-player/releases/download/v1.2.0/PrimetimeTwitchPlayer-v1.2.0-win-x64.zip) | Windows 10 or 11, 64-bit, with Microsoft Edge WebView2 Runtime |
+
+All builds are on the [Releases page](https://github.com/primension/primetime-twitch-player/releases).
 
 ---
 
 ## Table of contents
 
-- [Showcase](#showcase)
-- [Screenshots](#screenshots)
-- [Why Primetime Twitch Player?](#why-primetime-twitch-player)
-- [Quick start](#quick-start)
-- [Feature overview](#feature-overview)
-- [Release package & files](#release-package--files)
-- [Changelog](#changelog)
+- [Android app](#android-app)
+  - [Screenshots](#android-screenshots)
+  - [What you get](#what-you-get)
+  - [How it works](#how-it-works)
+  - [Settings](#settings)
+  - [Good to know](#good-to-know)
+- [Windows desktop](#windows-desktop)
+  - [Quick start](#windows-quick-start)
+  - [Desktop screenshots](#desktop-screenshots)
+- [Notes and trademarks](#notes-and-trademarks)
 
 ---
 
-## Showcase
+## Android app
+
+**Primetime Twitch Player V2 for Android** is a fullscreen Twitch viewer built for phones. It opens on a portrait browsing page, plays live streams in portrait or landscape, and keeps chat, Following, stream controls and optional speech-to-text right beside the video.
+
+You can browse and watch without an account. Log in with Twitch when you want your Following feed, live notifications, follow/unfollow, and to send chat messages.
+
+### Android screenshots
 
 <p align="center">
-  <a href="docs/showcase/windowed-chat-demo.mp4" title="Open the full 1080p60 recording">
-    <img src="docs/showcase/windowed-chat-demo.gif" alt="Primetime Twitch Player windowed chat showcase — launch windowed, dock chat, minimize the video while chat stays live, drag chat around, move a browser window, restore the video with chat snapping back, and move the video with the docked chat following" width="96%" />
-  </a>
+  <img src="docs/screenshots/android-discover.jpg" alt="Discover page with live Twitch channels and categories" width="31%" />
+  &nbsp;
+  <img src="docs/screenshots/android-live-channels.jpg" alt="Browse Live Channels list with viewer counts and categories" width="31%" />
+  &nbsp;
+  <img src="docs/screenshots/android-categories.jpg" alt="Browse Categories grid" width="31%" />
 </p>
+<p align="center"><sub><b>Discover</b> &nbsp;&middot;&nbsp; <b>Live Channels</b> &nbsp;&middot;&nbsp; <b>Categories</b></sub></p>
 
-Click the GIF to open the full-resolution **1080p60** video: [`docs/showcase/windowed-chat-demo.mp4`](docs/showcase/windowed-chat-demo.mp4).
+<p align="center">
+  <img src="docs/screenshots/android-portrait-player.jpg" alt="Portrait player with live video, stream information and chat" width="44%" />
+</p>
+<p align="center"><sub><b>Portrait player</b> - live video, stream info and chat on one screen.</sub></p>
+
+<p align="center">
+  <img src="docs/screenshots/android-landscape-following.jpg" alt="Landscape player with a live stream on the left and the Following panel on the right" width="96%" />
+</p>
+<p align="center"><sub><b>Landscape player</b> - live video on the left with the Following panel overlaid on the right (logged out).</sub></p>
+
+All screenshots are real captures from the apps. Android screenshots show channels that were live when captured; channel names, streams and chat belong to their creators.
+
+### What you get
+
+#### Find something to watch
+
+- **Home** - three tabs: **Following**, **Discover** and **Clips**. Following shows live followed channels and followed categories. Discover has recommended shelves, live channels, categories and "More" pages. Clips shows popular clips and loads more as you scroll.
+- **Browse** - **Categories** in a three-column grid, **Live Channels** sorted by viewers, and a dedicated **Search** button for live channels. Search results include channel avatars, and the keyboard stays closed until you tap the search field.
+- **Sorting and filters** - use the filter icon on Discover, Live Channels, Categories and Clips. Lists default to **Viewers (High to Low)**, except Discover which starts on **Recommended For You**.
+- **Activity** - notifications when followed channels go live (requires login).
+- **Profile** - log in with Twitch or log out.
+- **Clips** open in your phone's default browser.
+
+#### Watch
+
+- **Portrait player** - a 16:9 video at the top, a stream bar with **LIVE CHAT**, stream title, viewer count, uptime, **Follow / Unfollow**, **Notify** and **Subscribe**, and the active Chat or Following panel below. Portrait starts on **Chat**.
+- **Landscape player** - fullscreen video with a full-height Chat or Following panel overlaid on the right. Landscape starts on **Following**.
+- **Switch panels** - swipe up or down on the video to switch between Chat and Following. In landscape, swipe right on the video to enter fullscreen with blurred bars, and swipe left to return to the panel.
+- **Fit or fill** - in landscape fullscreen, the video uses fit mode with a blurred background. Spread two fingers to switch to stretched/cover view; pinch in from stretched view to go back.
+- **Resize the side panel** - drag the black grip on the left edge of the landscape panel. The width is remembered for next time.
+- **Auto-rotate aware** - the app follows your phone's auto-rotate setting. If auto-rotate is off, use the **Rotate** button beside the player controls to switch orientation manually.
+- **Immersive layout** - edge-to-edge black background, hidden system bars, and cutout/notch areas kept black. In Picture-in-Picture, all app bars and overlays are hidden.
+- **Player cogwheel** - quality, playback speed, audio track, plus app rows for **FPS counter** and **Blurred background**.
+
+#### Chat
+
+- Colored usernames, Twitch badges, native Twitch emotes, plus **7TV**, **BetterTTV** and **FrankerFaceZ** emotes and badges. Animated emotes and GIFs are supported.
+- Emote autocomplete while typing, an emote picker with live search, and your recently used emotes kept at the front.
+- Long-press a message to reply to it. Tap a link in a message to open it in the browser.
+- Scroll up to pause auto-scroll: a **Chat paused** pill appears while new messages wait. Scroll back down or tap the pill to jump to the newest message.
+- Pinch with two fingers in the chat area to change the chat text size. The size is saved.
+- Your own sent messages appear immediately, with your Twitch badge shown before your name.
+- **Portrait chat box** - tap **SPECTRUM** in the footer to open the chat input. It floats over the chat with a frosted blur and emoji/menu buttons, and hides again after sending, clearing the text, or closing the keyboard.
+- **Landscape chat box** - sits at the bottom of the Chat panel.
+
+#### Talk instead of typing
+
+- Hold on the video to start dictation: anywhere on the video in landscape, or while Chat is active in portrait.
+- Release to stop. A compact speech bubble shows the result with **Send** and **Undo** buttons; the first letter is capitalized automatically.
+- The bubble uses a live blurred backdrop and a glowing purple border while listening. Rotation is locked while speech is active.
+- Requires microphone permission and an Android speech recognition service. Android 12 and newer shows the system microphone privacy indicator while listening.
+
+#### Keep watching
+
+- **Background play** keeps the stream running when the app is in the background or the screen is locked.
+- **Picture-in-Picture** puts the stream in a small floating window when you leave the app. Links tapped in chat can also pop the stream into PiP; clips and Subscribe open in the browser directly.
+- **Data controls** - optionally allow video only on Wi-Fi, or disable video rendering on mobile data.
+
+### How it works
+
+1. **Install and open.** Install `PrimetimeTwitchPlayer-Android-v2.4.84.apk` (allow installing from your browser or file manager if asked). The app opens on the portrait Home page.
+2. **Pick a channel.** Use the bottom bar for **Home**, **Browse**, **Activity**, **Profile** and **Settings**. On Home, use Following, Discover or Clips. On Browse, open Categories or Live Channels, or tap Search. Tap any live channel to start watching.
+3. **Rotate when you want.** Turn the phone for landscape, or let auto-rotate do it. With auto-rotate off, tap **Rotate** in the player controls.
+4. **Switch panels and views.** Swipe up/down on the video to switch Chat and Following. In landscape, swipe right for fullscreen with blurred bars and swipe left to come back. Drag the panel seam to resize.
+5. **Chat.** In portrait, tap **SPECTRUM** in the footer to open the input box. In landscape, the input box is at the bottom of the Chat panel. To send messages for the first time, log in from **Profile** or tap a **Log in with Twitch** prompt.
+6. **Log in safely.** The app shows a short code, copies it to the clipboard and opens Twitch's activation page in your browser. Sign in there, paste the code, and return to the app - the dialog updates by itself. The app never asks for your Twitch password.
+7. **Dictate a message.** Hold on the video while Chat is active, speak, then release and choose **Send** or **Undo**.
+8. **Leave and come back.** Press Home while watching to pop the stream into PiP (if enabled); background play keeps it running when you switch apps or lock the screen. To leave a stream in portrait, tap the back arrow in the SPECTRUM footer.
+
+### Settings
+
+Open the full-screen **Settings** page from the gear at the right end of the landing page's bottom bar. Changes are saved automatically.
+
+| Section | Setting | What it does |
+|---|---|---|
+| **Playback** | Background play | Keeps the stream playing while the app is in the background or the screen is locked. |
+| **Playback** | Picture-in-picture | Keeps the stream in a small floating window when minimizing or opening links. |
+| **Playback** | Only allow video on Wi-Fi | Blocks video playback whenever the phone is not on Wi-Fi. |
+| **Playback** | Disable video rendering on mobile data | Does not load or render video while using mobile data. |
+| **Video** | Blurred background | Fills the bars behind the video with a blurred copy of the stream in fullscreen mode. |
+| **Video** | FPS counter | Shows the small frame-rate overlay in the top-left corner. |
+| **Video** | Rounded landscape panel seam | Rounds the corner where the video meets the side panel in landscape. |
+| **Chat** | Readable chat colors | Brightens dark usernames so they are easier to read. |
+| **Chat** | Animated emotes | Allows animated third-party emotes. |
+| **Chat** | Animated GIFs | Allows animated GIF emotes. |
+| **Chat** | Show GIFs in chat | Renders GIF emotes and images in chat messages. |
+| **Integrations** | 7TV emotes & badges | Loads global and channel 7TV assets. |
+| **Integrations** | BetterTTV emotes & badges | Loads BetterTTV channel and global assets. |
+| **Integrations** | FrankerFaceZ emotes & badges | Loads FrankerFaceZ channel and global assets. |
+
+### Good to know
+
+- **Do I need a Twitch account?** Not to browse or watch. You need to log in to see your Following feed and notifications, follow channels, and send chat messages.
+- **Where did the chat box go in portrait?** It is hidden by default to keep chat readable. Tap **SPECTRUM** in the footer to open it. It hides again after sending, clearing the text, or closing the keyboard.
+- **How do I switch between Chat and Following?** Swipe up or down on the video. Portrait defaults to Chat and landscape defaults to Following.
+- **Why is "Chat paused" showing?** You scrolled up in chat. New messages are waiting and will not move your view. Tap the pill or scroll back to the bottom to resume.
+- **A chat message will not send.** Make sure you are logged in; without login chat is read-only. After logging in, your own messages should appear immediately.
+- **How do I open a clip or Subscribe?** Clips and Subscribe open in your phone's default browser. Subscribe goes straight to the streamer's Twitch subscription page.
+- **Why did PiP open when I left the app?** Picture-in-Picture is on by default. Turn it off in **Settings > Playback** if you prefer to leave the app completely.
+- **Is the microphone indicator normal?** Yes. Android 12 and newer display the system privacy indicator whenever speech recognition is active. The app requests microphone permission the first time you use dictation.
+- **Where are my settings and login kept?** On your device. Clearing the app's storage or uninstalling the app removes them.
 
 ---
 
-## Screenshots
+## Windows desktop
 
-### Player window
+**Primetime Twitch Player for Windows v1.2.0** is a tiny, native, borderless Twitch player: live video, docked chat, a Following panel, fullscreen overlays and a compact type-anywhere chat box in one portable window.
 
-<p align="center">
-  <img src="docs/screenshots/main-window.png" alt="Main player window with mole streamer overlay and bright Planet Coaster 2 water park gameplay" width="92%" />
-</p>
+**Download:** [PrimetimeTwitchPlayer-v1.2.0-win-x64.zip](https://github.com/primension/primetime-twitch-player/releases/download/v1.2.0/PrimetimeTwitchPlayer-v1.2.0-win-x64.zip)
 
-### Docked chat window
+Unzip it anywhere and run `PrimetimeTwitchPlayer.exe`. No installer is required; keep the WebView2 DLLs in the same folder.
 
-<p align="center">
-  <img src="docs/screenshots/chat-docked.png" alt="Docked chat window next to bright Astroneer gameplay" width="96%" />
-</p>
+### Windows quick start
 
+1. Run `PrimetimeTwitchPlayer.exe`. The stream opens in a borderless window, with Chat and Following hidden at startup.
+2. Move the pointer near the **top-right corner** to reveal the minimize/close buttons and the vertical **CHAT** and **FOLLOWING** pills, or use the keyboard shortcuts.
+3. Press **F7** to toggle Chat, **F9** to toggle Following, and **F11** for fullscreen. **F8** toggles always-on-top.
+4. Press **Ctrl+L** to log in to Twitch (needed for your Following list and for sending chat messages).
+5. Type anywhere in the player to open the compact chat type box. **Enter** sends and **Esc** closes it.
+6. Right-click for the menu (always-on-top, channel, login, minimize, exit). Hold **Shift** while right-clicking to see the page's own menu.
 
-### Following panel (windowed)
+| Shortcut | Action |
+|---|---|
+| **F7** | Show or hide chat |
+| **F9** | Show or hide Following |
+| **F10** | Refresh followed channels |
+| **F11** | Toggle fullscreen |
+| **F8** | Toggle always-on-top |
+| **Ctrl+L** | Log in to Twitch |
+| **Ctrl+K** | Change channel |
+| **Ctrl+B** | Back to player |
+| **Ctrl+M** | Minimize |
+| **Ctrl+Q** | Exit |
+| **F5** | Reload |
+| **F1** | Keyboard shortcut help |
 
-<p align="center">
-  <img src="docs/screenshots/following-windowed.png" alt="Windowed Following panel next to bright Palworld gameplay" width="96%" />
-</p>
-
-### Fullscreen chat overlay
-
-<p align="center">
-  <img src="docs/screenshots/fullscreen-chat.png" alt="Fullscreen chat overlay over bright Disney Dreamlight Valley gameplay" width="96%" />
-</p>
-
-### Fullscreen Following overlay
-
-<p align="center">
-  <img src="docs/screenshots/fullscreen-following.png" alt="Fullscreen Following overlay over bright Minecraft Dungeons II gameplay" width="96%" />
-</p>
-
-### Compact chat type box
-
-<p align="center">
-  <img src="docs/screenshots/compact-input.png" alt="Compact chat type box over bright Astroneer gameplay" width="96%" />
-</p>
-
-
----
-
-## Why Primetime Twitch Player?
-
-- **Clean video, no browser bloat.** One tiny native window (~1.2 MB on disk), no installer, no bundled browser, no background service. Uses the Microsoft Edge WebView2 Runtime already present on Windows 10/11.
-- **Truly borderless.** Rounded corners, a black 1 px DWM outer frame, no title bar, no dark grip margin. Drag from anywhere on the video; resize from every edge/corner with a locked 16:9 video area.
-- **Chat and Following built in.** A docked windowed chat, a live Following panel showing the current stream category, and tall fixed fullscreen overlays — all styled to match, mutually exclusive where it matters, and remembered correctly across fullscreen and restarts.
-- **Clean player controls.** Twitch's fading bottom bar/shadow, promo/ad card, Clip button, Twitch logo and extra buttons are removed; only play/pause, mute/volume and settings remain.
-- **Chat without opening chat.** Type directly in the video to send messages through Twitch IRC using the app's own login session — the chat window does not even need to be open.
-- **Built for real desktop use.** Toggling chat never steals keyboard focus, dragging chat while the video is minimized lets it sit anywhere until the video returns and snaps it back beside it, toggling Following never jumps the main window, and Escape always cancels the type box.
-
----
-
-## Quick start
-
-1. Download or build the release (see [Release package & files](#release-package--files)).
-2. Run **`PrimetimeTwitchPlayer.exe`** from the `dist` folder (keep the three WebView2 DLLs next to it).
-3. The stream opens immediately in a borderless window. Both chat and Following start hidden.
-4. Move the pointer near the **top-right corner** to reveal the window buttons and the vertical **CHAT** / **FOLLOWING** pills.
-5. Click **CHAT** (top pill) or press **F7** to open chat; click **FOLLOWING** (lower pill) or press **F9** to open the Following panel.
-6. Press **Ctrl+L** to log in to Twitch — required for the Following list and for sending chat messages.
-7. Start typing anywhere in the video to open the compact chat type box.
-
-### Requirements
+#### Windows requirements
 
 | Component | Requirement |
 |---|---|
 | OS | Windows 10 or Windows 11, 64-bit (x64) |
 | Runtime | Microsoft Edge WebView2 Runtime (preinstalled on Windows 11 and most up-to-date Windows 10 systems) |
-| Display | Any DPI; per-monitor DPI-aware, tested at 125% scaling |
+| Display | Any DPI; per-monitor DPI-aware |
+
+#### What the Windows app includes
+
+- Borderless rounded window with no title bar, drag from the video, edge/corner resizing, and optional always-on-top.
+- Built-in **Chat** and **Following** panels with live viewer counts and categories, updated followed channels, and a custom rounded scrollbar.
+- Fullscreen overlays for Chat and Following, with windowed state restored when you leave fullscreen.
+- Compact bottom-center chat type box that sends through Twitch IRC using your Twitch login - even when the Chat panel is closed.
+- Twitch login in a private WebView2 profile; your password is never stored by the app.
+- Data is kept in `%LOCALAPPDATA%\TwitchBorderless\` (`WebView2` profile and `settings.ini`). No installer or registry keys.
+
+### Desktop screenshots
+
+<p align="center">
+  <a href="docs/showcase/windowed-chat-demo.mp4" title="Open the full 1080p60 recording">
+    <img src="docs/showcase/windowed-chat-demo.gif" alt="Primetime Twitch Player desktop showcase - launch windowed, dock chat, minimize the video while chat stays live, drag chat around, restore the video with chat snapping back, and move the video with the docked chat following" width="96%" />
+  </a>
+</p>
+
+Click the GIF to open the full-resolution **1080p60** recording: [`docs/showcase/windowed-chat-demo.mp4`](docs/showcase/windowed-chat-demo.mp4).
+
+<p align="center">
+  <img src="docs/screenshots/main-window.png" alt="Main Windows player window with a streamer overlay and bright Planet Coaster 2 water park gameplay" width="92%" />
+</p>
+<p align="center"><sub><b>Player window</b> - borderless video with a clean player control bar.</sub></p>
+
+<p align="center">
+  <img src="docs/screenshots/chat-docked.png" alt="Docked chat window next to bright Astroneer gameplay" width="96%" />
+</p>
+<p align="center"><sub><b>Docked chat</b> - chat sits beside the video in the same window.</sub></p>
+
+<p align="center">
+  <img src="docs/screenshots/following-windowed.png" alt="Windowed Following panel next to bright Palworld gameplay" width="96%" />
+</p>
+<p align="center"><sub><b>Following panel</b> - live followed channels and categories beside the stream.</sub></p>
+
+<p align="center">
+  <img src="docs/screenshots/fullscreen-chat.png" alt="Fullscreen chat overlay over bright Disney Dreamlight Valley gameplay" width="96%" />
+</p>
+<p align="center"><sub><b>Fullscreen chat</b> - a tall chat overlay over the video.</sub></p>
+
+<p align="center">
+  <img src="docs/screenshots/fullscreen-following.png" alt="Fullscreen Following overlay over bright Minecraft Dungeons II gameplay" width="96%" />
+</p>
+<p align="center"><sub><b>Fullscreen Following</b> - your followed channels over the video.</sub></p>
+
+<p align="center">
+  <img src="docs/screenshots/compact-input.png" alt="Compact chat type box over bright Astroneer gameplay" width="96%" />
+</p>
+<p align="center"><sub><b>Compact chat type box</b> - just start typing anywhere in the player.</sub></p>
 
 ---
 
-## Feature overview
+## Notes and trademarks
 
-| Area | Highlights |
-|---|---|
-| Window | Borderless rounded window, black DWM outer frame, drag from video or top edge, edge/corner resizing, locked 16:9 video area, no black grip margin |
-| Top-right chrome | Auto-hiding minimize & close buttons and vertical **CHAT** / **FOLLOWING** pills with directional arrows, `#0f0f12` background, muted gray (`#9999a8`) icons/text and borders (Segoe UI labels); fullscreen Following pins the chrome, while fullscreen Chat keeps only the CHAT pill pinned and lets minimize/close and FOLLOWING fade away |
-| Following panel | Live followed channels only, sorted by viewers, active-channel highlight, current stream category line (`Channel - Category`), custom rounded scrollbar, refresh every 60 s / F10, falls back to legacy follows query |
-| Windowed layout | Following is flush against the video and sized to match the chat window; toggling it expands/shrinks the window to the right without moving the main window |
-| Chat window | Docked right of the video with 8 px gap, same height, proportional width; pitch black body, Following-style header with live viewer count and custom scrollbar; minimize + hide buttons; bottom type box; hide-not-close |
-| Chat overlay | Tall fixed fullscreen overlay (42 px top and bottom margins) styled like the Following panel: `#0f0f12` header, `#000000` body, thin rounded scrollbar, `CHAT` + red live count |
-| Compact type box | Borderless black bottom-center input aligned with the overlay panel bottom; sends through Twitch IRC WebSocket using the login token from the private WebView2 profile; works even when chat was never opened; Esc works after clicking outside |
-| Focus | Toggling chat never steals keyboard focus from the video; typing immediately works in windowed and fullscreen modes; typing while chat has focus feeds its own input box / compact box |
-| Fullscreen | F11 / double-click / Esc; HTML fullscreen support; overlays and pills re-parented into Twitch's fullscreen element; windowed chat/Following state snapshot restored on exit |
-| Extensions & cleanup | Disabled by default (`enableExtensions=false` + CSS/JS cleanup): Twitch top hover overlay, Prime crowns, paid-promotion labels, ad/promo cards, extension frames and popups removed |
-| Player bottom bar | Twitch's fading bottom gradient/shadow, bottom-left promo/Music Kit ad card, Clip button, Twitch logo, fullscreen and extra buttons removed; only play/pause, mute/volume and settings remain |
-| Twitch login | Built-in login page in the app window, persistent private WebView2 profile, automatic return to player after login, loads followed channels automatically |
-| Persistence | Channel, window bounds, always-on-top, sidebar bounds, chat dimensions and toggle state saved to `settings.ini`; startup always hides chat and Following |
-
----
-
-## Release package & files
-
-### Release download
-
-A ready-to-run archive is available on the GitHub Releases page and in the repository at:
-
-```
-release\PrimetimeTwitchPlayer-v1.1.0-win-x64.zip
-```
-
-It contains:
-
-```
-PrimetimeTwitchPlayer.exe
-Microsoft.Web.WebView2.Core.dll
-Microsoft.Web.WebView2.WinForms.dll
-WebView2Loader.dll
-README.md
-```
-
-Unzip anywhere and run `PrimetimeTwitchPlayer.exe`. No installation is required.
-
-### Repository layout
-
-```
-primetime-twitch-player/
-├─ src/                      C# application source
-├─ assets/app.ico            Application icon
-├─ docs/screenshots/         Release screenshots used in this README
-├─ docs/showcase/            Windowed chat showcase (GIF + 1080p60 MP4)
-├─ tests/                    Automated smoke test helpers
-├─ dist/                     Built portable binaries (exe + 3 DLLs)
-├─ release/                  Packaged ZIP release
-├─ build.ps1                 One-command build script
-└─ README.md
-```
-
-### Build output (v1.1.0)
-
-| File | Size |
-|---|---|
-| `dist\PrimetimeTwitchPlayer.exe` | ~310 KB |
-| `dist\Microsoft.Web.WebView2.Core.dll` | 703,840 bytes |
-| `dist\Microsoft.Web.WebView2.WinForms.dll` | 38,792 bytes |
-| `dist\WebView2Loader.dll` | 195,424 bytes |
-| **Total** | **~1.25 MB** |
-
-### Data locations
-
-- `%LOCALAPPDATA%\TwitchBorderless\WebView2` — private browser profile, Twitch login cookies and web storage.
-- `%LOCALAPPDATA%\TwitchBorderless\settings.ini` — channel, window bounds, sidebar/chat dimensions, always-on-top and toggle state.
-- No registry keys, services, scheduled tasks or files outside these locations (unless `--profile`/`--settings`/`--log` overrides are used).
-
----
-
-## Changelog
-
-### v1.0.0
-
-Initial public release of **Primetime Twitch Player** (formerly developed as Twitch Borderless). Highlights included in this build:
-
-- Borderless rounded 16:9 player window with black DWM frame and no dark grip margin; native drag anywhere on video and aspect-locked edge/corner resizing.
-- Auto-hiding black top-right minimize/close buttons and vertical black CHAT/FOLLOWING pills with directional arrows and fullscreen pinning.
-- Extension disabling and injected cleanup of Twitch hover overlays, Prime/promo icons, extension frames and popups; controls re-parent into Twitch HTML fullscreen.
-- Live Following panel using Twitch SideNav GQL with legacy fallback, viewer counts, active-channel highlight, 60 s refresh, F10 refresh and custom rounded scrollbar.
-- Windowed Following panel restored flush against video (no gap/black strip), resized horizontally to match docked chat width, expanding/shrinking the window to the right without ever moving the main window.
-- Docked windowed chat with 8 px logical gap, same height, proportional width, snap-back after dragging, minimized-window drag protection, minimize/close buttons, hide-not-close WebView2 lifecycle, bottom type box and instant reopen.
-- Fullscreen chat and Following overlays with fixed geometry, mutual exclusivity, pinned pills and exact windowed-state restore rules on entering/leaving fullscreen.
-- Unified Following-style chat header (`CHAT` + red live viewer count) in both modes; `#0f0f12` header bar, `#000000` pitch black chat body, matching thin rounded scrollbar, black backgrounds and black outer window frame.
-- Compact bottom-center chat type box with IRC WebSocket sending via the app login session, auto-appended typing after click-away, and Escape cancel/close that works from any focus location without leaving fullscreen.
-- Focus fixes: toggling chat in windowed or fullscreen mode never steals keyboard focus from the video; typing while chat is focused feeds the docked input (windowed) or compact input (fullscreen).
-- Rebranded as Primetime Twitch Player (`PrimetimeTwitchPlayer.exe`) while preserving the existing `%LOCALAPPDATA%\TwitchBorderless` profile/settings compatibility.
-- Full README, release screenshots, packaged release ZIP and end-to-end smoke test suite.
+- Primetime Twitch Player is an unofficial companion viewer and is not affiliated with, endorsed by, or sponsored by Twitch Interactive, Inc.
+- Streams, clips, chat messages, channel names, categories, badges, emotes and Twitch trademarks belong to Twitch and their respective owners and creators.
+- 7TV, BetterTTV and FrankerFaceZ emotes, badges and names belong to their respective projects.
+- All app screenshots in this README are real captures of the apps. Channel names and content shown in the screenshots were live at capture time and belong to their creators.
+- Questions or bug reports are welcome on the [Issues page](https://github.com/primension/primetime-twitch-player/issues).
