@@ -7,7 +7,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 8.0+" />
-  <img src="https://img.shields.io/badge/Android%20release-2.4.87-9146FF?style=flat-square" alt="Android v2.4.87" />
+  <img src="https://img.shields.io/badge/Android%20release-2.4.88-9146FF?style=flat-square" alt="Android v2.4.88" />
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D6?style=flat-square" alt="Windows 10 | 11 x64" />
   <img src="https://img.shields.io/badge/Windows%20release-1.2.0-0078D6?style=flat-square" alt="Windows v1.2.0" />
 </p>
@@ -18,7 +18,7 @@
 
 | Platform | Latest release | Download | Requirements |
 |---|---|---|---|
-| **Android** | **v2.4.87** | [PrimetimeTwitchPlayer-Android-v2.4.87.apk](https://github.com/primension/primetime-twitch-player/releases/download/v2.4.87/PrimetimeTwitchPlayer-Android-v2.4.87.apk) | Android 8.0 or newer |
+| **Android** | **v2.4.88** | [PrimetimeTwitchPlayer-Android-v2.4.88.apk](https://github.com/primension/primetime-twitch-player/releases/download/v2.4.88/PrimetimeTwitchPlayer-Android-v2.4.88.apk) | Android 8.0 or newer |
 | **Windows PC** | **v1.2.0** | [PrimetimeTwitchPlayer-v1.2.0-win-x64.zip](https://github.com/primension/primetime-twitch-player/releases/download/v1.2.0/PrimetimeTwitchPlayer-v1.2.0-win-x64.zip) | Windows 10 or 11, 64-bit, with Microsoft Edge WebView2 Runtime |
 
 All builds are on the [Releases page](https://github.com/primension/primetime-twitch-player/releases).
@@ -153,7 +153,7 @@ All screenshots are real captures from the apps. The player showcase images plac
 
 ### How it works
 
-1. **Install and open.** Install `PrimetimeTwitchPlayer-Android-v2.4.87.apk` (allow installing from your browser or file manager if asked). The app opens on the portrait Home page.
+1. **Install and open.** Install `PrimetimeTwitchPlayer-Android-v2.4.88.apk` (allow installing from your browser or file manager if asked). The app opens on the portrait Home page.
 2. **Pick a channel.** Use the bottom bar for **Home**, **Browse**, **Activity**, **Profile** and **Settings**. On Home, use Following, Discover or Clips. On Browse, open Categories or Live Channels, or tap Search. Tap any live channel to start watching.
 3. **Rotate when you want.** Turn the phone for landscape, or let auto-rotate do it. With auto-rotate off, tap **Rotate** in the player controls.
 4. **Switch panels and views.** Swipe up/down on the video to switch Chat and Following. In landscape, swipe right for fullscreen with blurred bars and swipe left to come back. Drag the panel seam to resize.
@@ -175,7 +175,7 @@ Open the full-screen **Settings** page from the gear at the right end of the lan
 | **Video** | Blurred background | Fills the bars behind the video with a blurred copy of the stream in fullscreen mode. |
 | **Video** | FPS counter | Shows the small frame-rate overlay in the top-left corner. |
 | **Video** | Rounded landscape panel seam | Rounds the corner where the video meets the side panel in landscape. |
-| **Portrait** | Portrait border opacity | Fades the purple portrait border (video corners and middle bar) and blends the portrait header and chat box from black (100%) to #0E0E10 (0%), with a live preview while dragging. At 0% the video corners are square. The middle bar and footer stay #0E0E10; the footer border is always off. |
+| **Portrait** | Portrait border opacity | Fades the purple portrait border (video top corners and middle-bar bottom corners) and blends the portrait header and chat box from black (100%) to #0E0E10 (0%), with a live preview while dragging. At 0% the video top corners and middle-bar bottom corners are square. The middle bar and footer stay #0E0E10; the footer border always stays at full opacity. |
 | **Chat** | Readable chat colors | Brightens dark usernames so they are easier to read. |
 | **Chat** | Animated emotes | Allows animated third-party emotes. |
 | **Chat** | Animated GIFs | Allows animated GIF emotes. |
