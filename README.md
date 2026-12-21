@@ -7,7 +7,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 8.0+" />
-  <img src="https://img.shields.io/badge/Android%20release-2.4.95-9146FF?style=flat-square" alt="Android v2.4.95" />
+  <img src="https://img.shields.io/badge/Android%20release-2.4.96-9146FF?style=flat-square" alt="Android v2.4.96" />
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D6?style=flat-square" alt="Windows 10 | 11 x64" />
   <img src="https://img.shields.io/badge/Windows%20release-1.2.0-0078D6?style=flat-square" alt="Windows v1.2.0" />
 </p>
@@ -18,7 +18,7 @@
 
 | Platform | Latest release | Download | Requirements |
 |---|---|---|---|
-| **Android** | **v2.4.95** | [PrimetimeTwitchPlayer-Android-v2.4.95.apk](https://github.com/primension/primetime-twitch-player/releases/download/v2.4.95/PrimetimeTwitchPlayer-Android-v2.4.95.apk) | Android 8.0 or newer |
+| **Android** | **v2.4.96** | [PrimetimeTwitchPlayer-Android-v2.4.96.apk](https://github.com/primension/primetime-twitch-player/releases/download/v2.4.96/PrimetimeTwitchPlayer-Android-v2.4.96.apk) | Android 8.0 or newer |
 | **Windows PC** | **v1.2.0** | [PrimetimeTwitchPlayer-v1.2.0-win-x64.zip](https://github.com/primension/primetime-twitch-player/releases/download/v1.2.0/PrimetimeTwitchPlayer-v1.2.0-win-x64.zip) | Windows 10 or 11, 64-bit, with Microsoft Edge WebView2 Runtime |
 
 All builds are on the [Releases page](https://github.com/primension/primetime-twitch-player/releases).
@@ -153,7 +153,7 @@ All screenshots are real captures from the apps. The player showcase images plac
 
 ### How it works
 
-1. **Install and open.** Install `PrimetimeTwitchPlayer-Android-v2.4.95.apk` (allow installing from your browser or file manager if asked). The app opens on the portrait Home page.
+1. **Install and open.** Install `PrimetimeTwitchPlayer-Android-v2.4.96.apk` (allow installing from your browser or file manager if asked). The app opens on the portrait Home page.
 2. **Pick a channel.** Use the bottom bar for **Home**, **Browse**, **Activity**, **Profile** and **Settings**. On Home, use Following, Discover or Clips. On Browse, open Categories or Live Channels, or tap Search. Tap any live channel to start watching.
 3. **Rotate when you want.** Turn the phone for landscape, or let auto-rotate do it. With auto-rotate off, tap **Rotate** in the player controls.
 4. **Switch panels and views.** Swipe up/down on the video to switch Chat and Following. In landscape, swipe right for fullscreen with blurred bars and swipe left to come back. Drag the panel seam to resize.
@@ -175,7 +175,7 @@ Open the full-screen **Settings** page from the gear at the right end of the lan
 | **Video** | Blurred background | Fills the bars behind the video with a blurred copy of the stream in fullscreen mode. |
 | **Video** | FPS counter | Shows the small frame-rate overlay in the top-left corner. |
 | **Video** | Rounded landscape panel seam | Rounds the corner where the video meets the side panel in landscape. |
-| **Portrait** | Portrait border opacity | Fades accent borders and divider lines with equal-size centered live portrait and landscape previews while dragging. At 100% header bottom corners are rounded and lines are visible; at 0% lines disappear (including the landscape footer border). Footer top corners always keep their full rounded shape regardless of this slider. Portrait header/chat box backgrounds blend black (100%) to #0E0E10 (0%); middle bar and footer stay #0E0E10; portrait footer border stays at full opacity. The active-stream row highlight is not affected by this slider. |
+| **Portrait** | Portrait border opacity | Fades accent borders and divider lines with equal-size centered live portrait and landscape previews while dragging. At 100% header bottom corners are rounded and lines are visible; at 0% lines disappear. Footer borders stay at full opacity in portrait, landing and landscape, and footer top corners always keep their full rounded shape regardless of this slider. Portrait header/chat box backgrounds blend black (100%) to #0E0E10 (0%); middle bar and footer stay #0E0E10. The active-stream row highlight is not affected by this slider. |
 | **Portrait** | Accent color | Colour palette slider under the opacity slider: both ends are #FF4747, every hue in between shares the same palette row (brightest channel 255, lowest #47), and the default is #9147FF. It recolours portrait and landscape accents, borders, divider lines, the always-visible current-stream highlight row, switches, live accents and both live previews. |
 | **Chat** | Readable chat colors | Brightens dark usernames so they are easier to read. |
 | **Chat** | Animated emotes | Allows animated third-party emotes. |
@@ -191,7 +191,7 @@ Open the full-screen **Settings** page from the gear at the right end of the lan
 - **Do I need a Twitch account?** Not to browse or watch. You need to log in to see your Following feed and notifications, follow channels, and send chat messages.
 - **Where did the chat box go in portrait?** It is hidden by default to keep chat readable. Tap **SPECTRUM** in the footer to open it. It hides again after sending, clearing the text, or closing the keyboard.
 - **How do I switch between Chat and Following?** Swipe up or down on the video. Portrait defaults to Chat and landscape defaults to Following.
-- **How do I open chat or dictate in landscape?** Tap **SPECTRUM** in the landscape footer to open the floating chat input, or hold **SPECTRUM** to start speech-to-text. Holding SPECTRUM in the portrait footer works the same way.
+- **How do I open chat or dictate in landscape?** Tap **SPECTRUM** in the landscape footer to open the same floating chat input box used in portrait, or hold **SPECTRUM** to start speech-to-text. Holding SPECTRUM in the portrait footer works the same way.
 - **Why is "Chat paused" showing?** You scrolled up in chat. New messages are waiting and will not move your view. Tap the pill or scroll back to the bottom to resume.
 - **A chat message will not send.** Make sure you are logged in; without login chat is read-only. After logging in, your own messages should appear immediately.
 - **How do I open a clip or Subscribe?** Clips and Subscribe open in your phone's default browser. Subscribe goes straight to the streamer's Twitch subscription page.
