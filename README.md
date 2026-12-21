@@ -7,7 +7,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 8.0+" />
-  <img src="https://img.shields.io/badge/Android%20release-2.4.97-9146FF?style=flat-square" alt="Android v2.4.97" />
+  <img src="https://img.shields.io/badge/Android%20release-2.4.98-9146FF?style=flat-square" alt="Android v2.4.98" />
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D6?style=flat-square" alt="Windows 10 | 11 x64" />
   <img src="https://img.shields.io/badge/Windows%20release-1.2.0-0078D6?style=flat-square" alt="Windows v1.2.0" />
 </p>
@@ -18,7 +18,7 @@
 
 | Platform | Latest release | Download | Requirements |
 |---|---|---|---|
-| **Android** | **v2.4.97** | [PrimetimeTwitchPlayer-Android-v2.4.97.apk](https://github.com/primension/primetime-twitch-player/releases/download/v2.4.97/PrimetimeTwitchPlayer-Android-v2.4.97.apk) | Android 8.0 or newer |
+| **Android** | **v2.4.98** | [PrimetimeTwitchPlayer-Android-v2.4.98.apk](https://github.com/primension/primetime-twitch-player/releases/download/v2.4.98/PrimetimeTwitchPlayer-Android-v2.4.98.apk) | Android 8.0 or newer |
 | **Windows PC** | **v1.2.0** | [PrimetimeTwitchPlayer-v1.2.0-win-x64.zip](https://github.com/primension/primetime-twitch-player/releases/download/v1.2.0/PrimetimeTwitchPlayer-v1.2.0-win-x64.zip) | Windows 10 or 11, 64-bit, with Microsoft Edge WebView2 Runtime |
 
 All builds are on the [Releases page](https://github.com/primension/primetime-twitch-player/releases).
@@ -131,6 +131,7 @@ All screenshots are real captures from the apps. The player showcase images plac
 
 - Colored usernames, Twitch badges, native Twitch emotes, plus **7TV**, **BetterTTV** and **FrankerFaceZ** emotes and badges. Animated emotes and GIFs are supported.
 - Emote autocomplete while typing, an emote picker with live search, and your recently used emotes kept at the front.
+- Alternating **chat messages** use the same accent highlight (rounded tinted fill, accent border and left accent bar) as the currently watched stream in the Following list; the highlight follows the selected accent color.
 - Long-press a message to reply to it. Tap a link in a message to open it in the browser.
 - Scroll up to pause auto-scroll: a **Chat paused** pill appears while new messages wait. Scroll back down or tap the pill to jump to the newest message.
 - Pinch with two fingers in the chat area to change the chat text size. The size is saved.
@@ -153,11 +154,11 @@ All screenshots are real captures from the apps. The player showcase images plac
 
 ### How it works
 
-1. **Install and open.** Install `PrimetimeTwitchPlayer-Android-v2.4.97.apk` (allow installing from your browser or file manager if asked). The app opens on the portrait Home page.
+1. **Install and open.** Install `PrimetimeTwitchPlayer-Android-v2.4.98.apk` (allow installing from your browser or file manager if asked). The app opens on the portrait Home page.
 2. **Pick a channel.** Use the bottom bar for **Home**, **Browse**, **Activity**, **Profile** and **Settings**. On Home, use Following, Discover or Clips. On Browse, open Categories or Live Channels, or tap Search. Tap any live channel to start watching.
 3. **Rotate when you want.** Turn the phone for landscape, or let auto-rotate do it. With auto-rotate off, tap **Rotate** in the player controls.
 4. **Switch panels and views.** Swipe up/down on the video to switch Chat and Following. In landscape, swipe right for fullscreen with blurred bars and swipe left to come back. Drag the panel seam to resize.
-5. **Chat.** In portrait, tap **SPECTRUM** in the footer to open the input box. In landscape, the input box is at the bottom of the Chat panel. To send messages for the first time, log in from **Profile** or tap a **Log in with Twitch** prompt.
+5. **Chat.** In portrait, tap **SPECTRUM** in the footer to open the input box. In landscape, tap **SPECTRUM** in the floating chat footer (or the Following footer) to open the same portrait-style input box. To send messages for the first time, log in from **Profile** or tap a **Log in with Twitch** prompt.
 6. **Log in safely.** The app shows a short code, copies it to the clipboard and opens Twitch's activation page in your browser. Sign in there, paste the code, and return to the app - the dialog updates by itself. The app never asks for your Twitch password.
 7. **Dictate a message.** Hold on the video while Chat is active, speak, then release and choose **Send** or **Undo**.
 8. **Leave and come back.** Press Home while watching to pop the stream into PiP (if enabled); background play keeps it running when you switch apps or lock the screen. To leave a stream in portrait, tap the back arrow in the SPECTRUM footer.
