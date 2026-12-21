@@ -7,7 +7,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 8.0+" />
-  <img src="https://img.shields.io/badge/Android%20release-2.4.99-9146FF?style=flat-square" alt="Android v2.4.99" />
+  <img src="https://img.shields.io/badge/Android%20release-2.5.0-9146FF?style=flat-square" alt="Android v2.5.0" />
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D6?style=flat-square" alt="Windows 10 | 11 x64" />
   <img src="https://img.shields.io/badge/Windows%20release-1.2.0-0078D6?style=flat-square" alt="Windows v1.2.0" />
 </p>
@@ -18,7 +18,7 @@
 
 | Platform | Latest release | Download | Requirements |
 |---|---|---|---|
-| **Android** | **v2.4.99** | [PrimetimeTwitchPlayer-Android-v2.4.99.apk](https://github.com/primension/primetime-twitch-player/releases/download/v2.4.99/PrimetimeTwitchPlayer-Android-v2.4.99.apk) | Android 8.0 or newer |
+| **Android** | **v2.5.0** | [PrimetimeTwitchPlayer-Android-v2.5.0.apk](https://github.com/primension/primetime-twitch-player/releases/download/v2.5.0/PrimetimeTwitchPlayer-Android-v2.5.0.apk) | Android 8.0 or newer |
 | **Windows PC** | **v1.2.0** | [PrimetimeTwitchPlayer-v1.2.0-win-x64.zip](https://github.com/primension/primetime-twitch-player/releases/download/v1.2.0/PrimetimeTwitchPlayer-v1.2.0-win-x64.zip) | Windows 10 or 11, 64-bit, with Microsoft Edge WebView2 Runtime |
 
 All builds are on the [Releases page](https://github.com/primension/primetime-twitch-player/releases).
@@ -119,7 +119,7 @@ All screenshots are real captures from the apps. The player showcase images plac
 #### Watch
 
 - **Portrait player** - a 16:9 video at the top, a stream bar with **LIVE CHAT**, stream title, viewer count, uptime, **Follow / Unfollow**, **Notify** and **Subscribe**, and the active Chat or Following panel below. Portrait starts on **Chat**. The **LIVE CHAT** and **FOLLOWED CHANNELS** headings automatically scale to the largest size that fits without moving the action buttons or other bar elements.
-- **Landscape player** - fullscreen video with a full-height Chat or Following panel overlaid on the right. Landscape starts on **Following**. The LIVE timer (top-right) and stream title (top-left, up to 2 lines) stay inside the visible video area in panel, Fit/fullscreen and Stretched modes. Both Chat and Following use a floating SPECTRUM footer above the bottom edge.
+- **Landscape player** - fullscreen video with a full-height Chat or Following panel overlaid on the right. Landscape starts on **Following**. The LIVE timer (top-right) and stream title (top-left, up to 3 lines) stay inside the visible video area in panel, Fit/fullscreen and Stretched modes. The landscape Chat view uses a floating SPECTRUM footer above the bottom edge; Following has no footer.
 - **Switch panels** - swipe up or down on the video to switch between Chat and Following. In landscape, swipe right on the video to enter fullscreen with blurred bars, and swipe left to return to the panel.
 - **Fit or fill** - in landscape fullscreen, the video uses fit mode with a blurred background. Spread two fingers to switch to stretched/cover view; pinch in from stretched view to go back.
 - **Resize the side panel** - drag the black grip on the left edge of the landscape panel. The width is remembered for next time.
@@ -135,8 +135,8 @@ All screenshots are real captures from the apps. The player showcase images plac
 - Scroll up to pause auto-scroll: a **Chat paused** pill appears while new messages wait. Scroll back down or tap the pill to jump to the newest message.
 - Pinch with two fingers in the chat area to change the chat text size. The size is saved.
 - Your own sent messages appear immediately, with your Twitch badge shown before your name.
-- **Portrait chat box** - tap **SPECTRUM** in the footer to open the chat input. It floats over the chat with a frosted blur and emoji/menu buttons, and hides again after sending, clearing the text, closing the keyboard, or tapping **SPECTRUM** again.
-- **Landscape chat box** - tap **SPECTRUM** in the floating footer to open the same portrait-style input pill; tap **SPECTRUM** again (or dismiss the keyboard) to hide it. The footer back arrow closes an open emote picker/input bar before returning to the landing page.
+- **Portrait chat box** - tap **SPECTRUM** in the footer to open the chat input. It floats over the chat with a frosted blur and emoji/menu buttons, and hides again after sending, clearing the text, closing the keyboard, or tapping **SPECTRUM** again. Text inside the input box aligns with the middle-bar text, and a fading "Tap SPECTRUM to open chat" hint appears above the footer when entering a stream.
+- **Landscape chat box** - tap **SPECTRUM** in the floating Chat footer to open the same portrait-style input pill (its text aligns with the middle-bar text); tap **SPECTRUM** again (or dismiss the keyboard) to hide it. The footer back arrow closes an open emote picker/input bar before returning to the landing page. A small "Tap SPECTRUM to open chat" pill appears above the footer for a few seconds when you enter a stream.
 
 #### Talk instead of typing
 
@@ -153,11 +153,11 @@ All screenshots are real captures from the apps. The player showcase images plac
 
 ### How it works
 
-1. **Install and open.** Install `PrimetimeTwitchPlayer-Android-v2.4.99.apk` (allow installing from your browser or file manager if asked). The app opens on the portrait Home page.
+1. **Install and open.** Install `PrimetimeTwitchPlayer-Android-v2.5.0.apk` (allow installing from your browser or file manager if asked). The app opens on the portrait Home page.
 2. **Pick a channel.** Use the bottom bar for **Home**, **Browse**, **Activity**, **Profile** and **Settings**. On Home, use Following, Discover or Clips. On Browse, open Categories or Live Channels, or tap Search. Tap any live channel to start watching.
 3. **Rotate when you want.** Turn the phone for landscape, or let auto-rotate do it. With auto-rotate off, tap **Rotate** in the player controls.
 4. **Switch panels and views.** Swipe up/down on the video to switch Chat and Following. In landscape, swipe right for fullscreen with blurred bars and swipe left to come back. Drag the panel seam to resize.
-5. **Chat.** In portrait, tap **SPECTRUM** in the footer to open the input box. In landscape, tap **SPECTRUM** in the floating chat footer (or the Following footer) to open the same portrait-style input box. To send messages for the first time, log in from **Profile** or tap a **Log in with Twitch** prompt.
+5. **Chat.** In portrait, tap **SPECTRUM** in the footer to open the input box. In landscape, tap **SPECTRUM** in the floating Chat footer to open the same portrait-style input box. To send messages for the first time, log in from **Profile** or tap a **Log in with Twitch** prompt.
 6. **Log in safely.** The app shows a short code, copies it to the clipboard and opens Twitch's activation page in your browser. Sign in there, paste the code, and return to the app - the dialog updates by itself. The app never asks for your Twitch password.
 7. **Dictate a message.** Hold on the video while Chat is active, speak, then release and choose **Send** or **Undo**.
 8. **Leave and come back.** Press Home while watching to pop the stream into PiP (if enabled); background play keeps it running when you switch apps or lock the screen. To leave a stream in portrait, tap the back arrow in the SPECTRUM footer.
@@ -190,7 +190,7 @@ Open the full-screen **Settings** page from the gear at the right end of the lan
 - **Do I need a Twitch account?** Not to browse or watch. You need to log in to see your Following feed and notifications, follow channels, and send chat messages.
 - **Where did the chat box go in portrait?** It is hidden by default to keep chat readable. Tap **SPECTRUM** in the footer to open it. It hides again after sending, clearing the text, or closing the keyboard.
 - **How do I switch between Chat and Following?** Swipe up or down on the video. Portrait defaults to Chat and landscape defaults to Following.
-- **How do I open chat or dictate in landscape?** Tap **SPECTRUM** in the floating landscape footer (both Chat and Following use it) to open the same floating chat input box used in portrait; tap **SPECTRUM** again to hide the input and keyboard. Hold **SPECTRUM** to start speech-to-text (portrait works the same way). The speech-to-text bubble appears in the middle of the screen (in portrait it is centered over the video rendering area), and the current stream title and LIVE timer stay aligned inside the visible video area in landscape (fullscreen/panel modes).
+- **How do I open chat or dictate in landscape?** Tap **SPECTRUM** in the floating landscape Chat footer to open the same floating chat input box used in portrait; tap **SPECTRUM** again to hide the input and keyboard. Hold **SPECTRUM** to start speech-to-text (portrait works the same way). The speech-to-text bubble has a solid theme background with the animated accent border and appears in the middle of the screen (in portrait it is centered over the video rendering area), and the current stream title and LIVE timer stay aligned inside the visible video area in landscape (fullscreen/panel modes).
 - **How do I get back from an open input or emote box in landscape?** Press the back arrow in the footer to close the emote picker/input bar; press it again to return to the landing page.
 - **How are emotes grouped?** The emote picker shows **LAST USED**, **CURRENT STREAMER** (emotes from the channel you are watching), then **7TV**, **BTTV**, and **FFZ** sections, sorted alphabetically within each section.
 - **Why is "Chat paused" showing?** You scrolled up in chat. New messages are waiting and will not move your view. Tap the pill or scroll back to the bottom to resume.
