@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/screenshots/android-landscape-chat.jpg" alt="Primetime Twitch Player V2 on Android - live video in landscape with chat open on the right" width="100%" />
+  <img src="docs/screenshots/android-showcase-irl-fullscreen.jpg" alt="Primetime Twitch Player V2 on Android shown inside an iPhone 17 Pro Max showcase frame - live video in landscape with blurred side bars and chat overlay" width="100%" />
 </div>
 
 <h1 align="center">Primetime Twitch Player</h1>
@@ -48,6 +48,8 @@ You can browse and watch without an account. Log in with Twitch when you want yo
 
 ### Android screenshots
 
+**Landing pages** - direct captures from the app:
+
 <p align="center">
   <img src="docs/screenshots/android-discover.jpg" alt="Discover page with live Twitch channels and categories" width="31%" />
   &nbsp;
@@ -57,17 +59,51 @@ You can browse and watch without an account. Log in with Twitch when you want yo
 </p>
 <p align="center"><sub><b>Discover</b> &nbsp;&middot;&nbsp; <b>Live Channels</b> &nbsp;&middot;&nbsp; <b>Categories</b></sub></p>
 
-<p align="center">
-  <img src="docs/screenshots/android-portrait-player.jpg" alt="Portrait player with live video, stream information and chat" width="44%" />
-</p>
-<p align="center"><sub><b>Portrait player</b> - live video, stream info and chat on one screen.</sub></p>
+**Player showcase** - real app captures presented inside an iPhone 17 Pro Max showcase frame, with a background matched to the colours of each screenshot.
 
 <p align="center">
-  <img src="docs/screenshots/android-landscape-following.jpg" alt="Landscape player with a live stream on the left and the Following panel on the right" width="96%" />
+  <img src="docs/screenshots/android-showcase-portrait-chat.jpg" alt="Portrait player in an iPhone 17 Pro Max showcase frame - livestream with LIVE CHAT and SPECTRUM footer" width="44%" />
+  &nbsp;
+  <img src="docs/screenshots/android-showcase-portrait-following.jpg" alt="Portrait player in an iPhone 17 Pro Max showcase frame - livestream with FOLLOWED CHANNELS list" width="44%" />
 </p>
-<p align="center"><sub><b>Landscape player</b> - live video on the left with the Following panel overlaid on the right (logged out).</sub></p>
+<p align="center"><sub><b>Portrait</b> &nbsp;-&nbsp; LIVE CHAT &nbsp;&middot;&nbsp; FOLLOWED CHANNELS</sub></p>
 
-All screenshots are real captures from the apps. Android screenshots show channels that were live when captured; channel names, streams and chat belong to their creators.
+<p align="center">
+  <img src="docs/screenshots/android-showcase-landscape-following.jpg" alt="Landscape player in an iPhone 17 Pro Max showcase frame - live gameplay with the FOLLOWING panel" width="48%" />
+  &nbsp;
+  <img src="docs/screenshots/android-showcase-landscape-chat.jpg" alt="Landscape player in an iPhone 17 Pro Max showcase frame - live gameplay with the CHAT panel" width="48%" />
+</p>
+<p align="center"><sub><b>Landscape</b> &nbsp;-&nbsp; FOLLOWING panel &nbsp;&middot;&nbsp; CHAT panel</sub></p>
+
+<p align="center">
+  <img src="docs/screenshots/android-showcase-irl-fullscreen.jpg" alt="Landscape player in an iPhone 17 Pro Max showcase frame - fullscreen livestream with blurred side bars and chat overlay" width="48%" />
+  &nbsp;
+  <img src="docs/screenshots/android-showcase-irl-chat-keyboard.jpg" alt="Landscape player in an iPhone 17 Pro Max showcase frame - livestream with chat input and on-screen keyboard" width="48%" />
+</p>
+<p align="center"><sub><b>Fullscreen with blurred bars</b> &nbsp;&middot;&nbsp; <b>Chat input with keyboard</b></sub></p>
+
+<p align="center">
+  <img src="docs/screenshots/android-showcase-speech-listening.jpg" alt="Landscape player in an iPhone 17 Pro Max showcase frame - speech-to-text bubble while listening" width="48%" />
+  &nbsp;
+  <img src="docs/screenshots/android-showcase-speech-bubble.jpg" alt="Landscape player in an iPhone 17 Pro Max showcase frame - speech bubble after dictation" width="48%" />
+</p>
+<p align="center"><sub><b>Speech-to-text</b> &nbsp;-&nbsp; listening &nbsp;&middot;&nbsp; speech bubble</sub></p>
+
+<p align="center">
+  <img src="docs/screenshots/android-showcase-wow-chat.jpg" alt="Landscape player in an iPhone 17 Pro Max showcase frame - gameplay with CHAT panel and player controls" width="48%" />
+  &nbsp;
+  <img src="docs/screenshots/android-showcase-wow-gameplay.jpg" alt="Landscape player in an iPhone 17 Pro Max showcase frame - clean gameplay view" width="48%" />
+</p>
+<p align="center"><sub><b>Landscape gameplay</b> &nbsp;-&nbsp; CHAT and player controls &nbsp;&middot;&nbsp; clean view</sub></p>
+
+<p align="center">
+  <img src="docs/screenshots/android-showcase-following-room.jpg" alt="Landscape player in an iPhone 17 Pro Max showcase frame - IRL stream with FOLLOWING list" width="48%" />
+  &nbsp;
+  <img src="docs/screenshots/android-showcase-clip-chat.jpg" alt="Landscape player in an iPhone 17 Pro Max showcase frame - chat panel beside a YouTube clip playing in the browser" width="48%" />
+</p>
+<p align="center"><sub><b>Following list</b> &nbsp;&middot;&nbsp; <b>Chat beside a YouTube clip</b></sub></p>
+
+All screenshots are real captures from the apps. The player showcase images place those captures inside an iPhone 17 Pro Max showcase frame with colour-matched backgrounds; no AI-generated imagery is used. Channel names, streams and chat belong to their creators.
 
 ### What you get
 
