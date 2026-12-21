@@ -7,7 +7,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 8.0+" />
-  <img src="https://img.shields.io/badge/Android%20release-2.5.5-9146FF?style=flat-square" alt="Android v2.5.5" />
+  <img src="https://img.shields.io/badge/Android%20release-2.5.6-9146FF?style=flat-square" alt="Android v2.5.6" />
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D6?style=flat-square" alt="Windows 10 | 11 x64" />
   <img src="https://img.shields.io/badge/Windows%20release-1.2.0-0078D6?style=flat-square" alt="Windows v1.2.0" />
 </p>
@@ -18,7 +18,7 @@
 
 | Platform | Latest release | Download | Requirements |
 |---|---|---|---|
-| **Android** | **v2.5.5** | [PrimetimeTwitchPlayer-Android-v2.5.5.apk](https://github.com/primension/primetime-twitch-player/releases/download/v2.5.5/PrimetimeTwitchPlayer-Android-v2.5.5.apk) | Android 8.0 or newer |
+| **Android** | **v2.5.6** | [PrimetimeTwitchPlayer-Android-v2.5.6.apk](https://github.com/primension/primetime-twitch-player/releases/download/v2.5.6/PrimetimeTwitchPlayer-Android-v2.5.6.apk) | Android 8.0 or newer |
 | **Windows PC** | **v1.2.0** | [PrimetimeTwitchPlayer-v1.2.0-win-x64.zip](https://github.com/primension/primetime-twitch-player/releases/download/v1.2.0/PrimetimeTwitchPlayer-v1.2.0-win-x64.zip) | Windows 10 or 11, 64-bit, with Microsoft Edge WebView2 Runtime |
 
 All builds are on the [Releases page](https://github.com/primension/primetime-twitch-player/releases).
@@ -120,7 +120,7 @@ All screenshots are real captures from the apps. The player showcase images plac
 
 - **Portrait player** - a 16:9 video at the top, a stream bar with **LIVE CHAT**, stream title, viewer count, uptime, **Follow / Unfollow**, **Notify** and **Subscribe**, and the active Chat or Following panel below. Portrait starts on **Chat**. The **LIVE CHAT** and **FOLLOWED CHANNELS** headings automatically scale to the largest size that fits without moving the action buttons or other bar elements.
 - **Landscape player** - fullscreen video with a full-height Chat or Following panel overlaid on the right. Landscape starts on **Following**. The LIVE timer (top-right) and stream title (top-left, up to 3 lines) stay inside the visible video area in panel, Fit/fullscreen and Stretched modes. The landscape Chat view uses a floating SPECTRUM footer above the bottom edge; Following has no footer.
-- **Switch panels** - swipe up or down on the video to switch between Chat and Following. In landscape, swipe right on the video to enter fullscreen with blurred bars, swipe left in fullscreen to return to the panel, and pinch out/in to switch between Fit and Stretched video. Static gesture instruction pills (no animations) appear briefly over the video area whenever the orientation or video mode changes.
+- **Switch panels** - swipe up or down on the video to switch between Chat and Following. In landscape, swipe right on the video to enter fullscreen with blurred bars, swipe left in fullscreen to return to the panel, and pinch out/in to switch between Fit and Stretched video.
 - **Fit or fill** - in landscape fullscreen, the video uses fit mode with a blurred background. Spread two fingers to switch to stretched/cover view; pinch in from stretched view to go back.
 - **Resize the side panel** - drag the black grip on the left edge of the landscape panel. The width is remembered for next time.
 - **Auto-rotate aware** - the app follows your phone's auto-rotate setting. If auto-rotate is off, use the **Rotate** button beside the player controls to switch orientation manually.
@@ -153,7 +153,7 @@ All screenshots are real captures from the apps. The player showcase images plac
 
 ### How it works
 
-1. **Install and open.** Install `PrimetimeTwitchPlayer-Android-v2.5.5.apk` (allow installing from your browser or file manager if asked). The app opens on the portrait Home page.
+1. **Install and open.** Install `PrimetimeTwitchPlayer-Android-v2.5.6.apk` (allow installing from your browser or file manager if asked). The app opens on the portrait Home page.
 2. **Pick a channel.** Use the bottom bar for **Home**, **Browse**, **Activity**, **Profile** and **Settings**. On Home, use Following, Discover or Clips. On Browse, open Categories or Live Channels, or tap Search. Tap any live channel to start watching.
 3. **Rotate when you want.** Turn the phone for landscape, or let auto-rotate do it. With auto-rotate off, tap **Rotate** in the player controls.
 4. **Switch panels and views.** Swipe up/down on the video to switch Chat and Following. In landscape, swipe right for fullscreen with blurred bars and swipe left to come back. Drag the panel seam to resize.
