@@ -7,7 +7,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 8.0+" />
-  <img src="https://img.shields.io/badge/Android%20release-2.5.0-9146FF?style=flat-square" alt="Android v2.5.0" />
+  <img src="https://img.shields.io/badge/Android%20release-2.5.1-9146FF?style=flat-square" alt="Android v2.5.1" />
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D6?style=flat-square" alt="Windows 10 | 11 x64" />
   <img src="https://img.shields.io/badge/Windows%20release-1.2.0-0078D6?style=flat-square" alt="Windows v1.2.0" />
 </p>
@@ -18,7 +18,7 @@
 
 | Platform | Latest release | Download | Requirements |
 |---|---|---|---|
-| **Android** | **v2.5.0** | [PrimetimeTwitchPlayer-Android-v2.5.0.apk](https://github.com/primension/primetime-twitch-player/releases/download/v2.5.0/PrimetimeTwitchPlayer-Android-v2.5.0.apk) | Android 8.0 or newer |
+| **Android** | **v2.5.1** | [PrimetimeTwitchPlayer-Android-v2.5.1.apk](https://github.com/primension/primetime-twitch-player/releases/download/v2.5.1/PrimetimeTwitchPlayer-Android-v2.5.1.apk) | Android 8.0 or newer |
 | **Windows PC** | **v1.2.0** | [PrimetimeTwitchPlayer-v1.2.0-win-x64.zip](https://github.com/primension/primetime-twitch-player/releases/download/v1.2.0/PrimetimeTwitchPlayer-v1.2.0-win-x64.zip) | Windows 10 or 11, 64-bit, with Microsoft Edge WebView2 Runtime |
 
 All builds are on the [Releases page](https://github.com/primension/primetime-twitch-player/releases).
@@ -135,8 +135,8 @@ All screenshots are real captures from the apps. The player showcase images plac
 - Scroll up to pause auto-scroll: a **Chat paused** pill appears while new messages wait. Scroll back down or tap the pill to jump to the newest message.
 - Pinch with two fingers in the chat area to change the chat text size. The size is saved.
 - Your own sent messages appear immediately, with your Twitch badge shown before your name.
-- **Portrait chat box** - tap **SPECTRUM** in the footer to open the chat input. It floats over the chat with a frosted blur and emoji/menu buttons, and hides again after sending, clearing the text, closing the keyboard, or tapping **SPECTRUM** again. Text inside the input box aligns with the middle-bar text, and a fading "Tap SPECTRUM to open chat" hint appears above the footer when entering a stream.
-- **Landscape chat box** - tap **SPECTRUM** in the floating Chat footer to open the same portrait-style input pill (its text aligns with the middle-bar text); tap **SPECTRUM** again (or dismiss the keyboard) to hide it. The footer back arrow closes an open emote picker/input bar before returning to the landing page. A small "Tap SPECTRUM to open chat" pill appears above the footer for a few seconds when you enter a stream.
+- **Portrait chat box** - tap **SPECTRUM** in the footer to open the chat input. It floats over the chat with a frosted blur and emoji/menu buttons, and hides again after sending, clearing the text, closing the keyboard, or tapping **SPECTRUM** again. Text inside the input box aligns with the middle-bar text, and a two-step fading hint appears above the footer when entering a stream ("Tap SPECTRUM to open chat" then "Hold SPECTRUM to activate Speech-to-Text").
+- **Landscape chat box** - tap **SPECTRUM** in the floating Chat footer to open the same portrait-style input pill (its text aligns with the middle-bar text); tap **SPECTRUM** again (or dismiss the keyboard) to hide it. The footer back arrow closes an open emote picker/input bar before returning to the landing page. A two-step hint appears above the footer when you enter a stream: "Tap SPECTRUM to open chat", then after a short pause "Hold SPECTRUM to activate Speech-to-Text". In portrait the emote picker panel is larger (300dp) with rounded top corners. The emote autocomplete suggestion box shows 2 rows and has rounded corners. Both emote boxes use the same translucent frosted background style as the chat input box, and the emote search field sits borderless at the bottom of the emote box.
 
 #### Talk instead of typing
 
@@ -153,7 +153,7 @@ All screenshots are real captures from the apps. The player showcase images plac
 
 ### How it works
 
-1. **Install and open.** Install `PrimetimeTwitchPlayer-Android-v2.5.0.apk` (allow installing from your browser or file manager if asked). The app opens on the portrait Home page.
+1. **Install and open.** Install `PrimetimeTwitchPlayer-Android-v2.5.1.apk` (allow installing from your browser or file manager if asked). The app opens on the portrait Home page.
 2. **Pick a channel.** Use the bottom bar for **Home**, **Browse**, **Activity**, **Profile** and **Settings**. On Home, use Following, Discover or Clips. On Browse, open Categories or Live Channels, or tap Search. Tap any live channel to start watching.
 3. **Rotate when you want.** Turn the phone for landscape, or let auto-rotate do it. With auto-rotate off, tap **Rotate** in the player controls.
 4. **Switch panels and views.** Swipe up/down on the video to switch Chat and Following. In landscape, swipe right for fullscreen with blurred bars and swipe left to come back. Drag the panel seam to resize.
